@@ -1,21 +1,15 @@
 ================================================================================
-Simple assignment statement
+Simple assignment
 ================================================================================
 
-      X = 3.14
+X = 42
 
 --------------------------------------------------------------------------------
 
 (program
   (statement
-    (arithmetic_statement
-      (assignment_statement
-        (variable
-          (simple_variable))
+    (statement_body
+      (assignment
+        (variable)
         (expression
-          (arithmetic_expression
-            (term
-              (factor
-                (primary
-                  (constant
-                    (real_constant)))))))))))
+          (number))))))
