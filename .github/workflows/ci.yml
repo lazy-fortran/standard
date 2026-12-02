@@ -13,7 +13,7 @@ jobs:
   test:
     if: >-
       github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.actor != 'github-merge-queue[bot]')
-    runs-on: [self-hosted, itp-ubuntu24]
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -25,8 +25,7 @@ jobs:
         run: |
           make all ANTLR4="java -jar $ANTLR_JAR"
 
-      # The runner allows two CPUs but reports 40, so `-n auto` started 40
-      # workers. The fixture sweep, the slow F2008 intrinsic tests and the
+      # The fixture sweep, the slow F2008 intrinsic tests and the
       # LFortran dialect suites run in nightly.yml (job slow-tests); keep both
       # lists in step.
       - name: Run tests
