@@ -16,11 +16,23 @@ runs:
         distribution: temurin
         java-version: "17"
 
+    - name: Tool cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cache/antlr
+          ~/.cache/pip
+        key: test-tools-antlr-4.13.2-${{ runner.os }}
+
     - name: Install ANTLR4 tool
       shell: bash
       run: |
-        curl -L -o "$RUNNER_TEMP/antlr-4.13.2-complete.jar" https://www.antlr.org/download/antlr-4.13.2-complete.jar
-        echo "ANTLR_JAR=$RUNNER_TEMP/antlr-4.13.2-complete.jar" >> "$GITHUB_ENV"
+        jar=~/.cache/antlr/antlr-4.13.2-complete.jar
+        if [ ! -f "$jar" ]; then
+          mkdir -p ~/.cache/antlr
+          curl -fL -o "$jar" https://www.antlr.org/download/antlr-4.13.2-complete.jar
+        fi
+        echo "ANTLR_JAR=$jar" >> "$GITHUB_ENV"
 
     - name: Install Python dependencies
       shell: bash
