@@ -1,19 +1,24 @@
+# One fast check on a GitHub-hosted runner. The merge gate is local. Pushes to
+# main run it too, because caches saved there are the ones pull requests and
+# merge groups can restore.
 name: CI
 
 on:
-  workflow_dispatch:
+  pull_request:
+    branches: [ main ]
   merge_group:
     types: [checks_requested]
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
+
+permissions:
+  contents: read
 
 jobs:
+  # The job name is the check context the main ruleset requires.
   test:
-    if: >-
-      github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.actor != 'github-merge-queue[bot]')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -25,9 +30,8 @@ jobs:
         run: |
           make all ANTLR4="java -jar $ANTLR_JAR"
 
-      # The fixture sweep, the slow F2008 intrinsic tests and the
-      # LFortran dialect suites run in nightly.yml (job slow-tests); keep both
-      # lists in step.
+      # The fixture sweep, the slow F2008 intrinsic tests and the LFortran
+      # dialect suites run only locally.
       - name: Run tests
         run: |
           python -m pytest tests -q -n "$(nproc)" \
@@ -36,9 +40,6 @@ jobs:
             --ignore=tests/LFortran \
             --ignore=tests/LFortranInfer
 
-      - name: Test the nightly triage logic
-        run: python scripts/test_nightly_triage.py
-
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || format('{0}-{1}', github.ref, github.run_id) }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
