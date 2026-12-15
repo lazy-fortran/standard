@@ -50,5 +50,13 @@ short and avoid repeating competing architecture narratives.
 Historical proposal connections remain at
 [the pre-revision roadmap](https://github.com/lazy-fortran/standard/blob/42aab99eec42a1fe67b5e5c87af72295dea04e60/ROADMAP.md).
 
+Generic library code uses the template subset of the Fortran 2028 working
+draft (`template`, deferred types, constants and procedures, `requirement`,
+`instantiate`), expanded by
+[fortplate](https://github.com/lazy-fortran/fortplate) into committed Fortran
+2018. The procedure generics, inline instantiation and traits proposed here
+are not used in library code until a compiler implements them (Chris,
+2026-12-15).
+
 Array shape/rank and explicit broadcasting: [normative contract](docs/arrays-proposal.md)
 and `tools/array_contracts_checker.py` reference evaluator (#745).
