@@ -4,7 +4,14 @@ program test_languages
     use fortran_languages, only: fortran, core, lfortran_infer, GIVEN
     implicit none
     character(len=1), parameter :: NL = new_line('a')
+    integer, parameter :: YEARS(11) = [1956, 1958, 1966, 1977, 1990, 1995, 2003, 2008, 2018, 2023, 2028]
     logical :: is_passed = .true.
+    type(grammar) :: editions(size(YEARS))
+    integer :: edition
+
+    do edition = 1, size(YEARS)
+        editions(edition) = fortran(YEARS(edition))
+    end do
 
     ! B.1 of Fortran 95: deleted from Fortran 90
     call expect_years('pause-stmt', 1956, 1990)
@@ -66,12 +73,9 @@ contains
     subroutine expect_years(rule, first, last)
         character(len=*), intent(in) :: rule
         integer, intent(in) :: first, last
-        integer, parameter :: YEARS(11) = [1956, 1958, 1966, 1977, 1990, 1995, 2003, 2008, 2018, 2023, 2028]
-        type(grammar) :: g
         integer :: i
         do i = 1, size(YEARS)
-            g = fortran(YEARS(i))
-            if (g%has_rule(rule) .eqv. (YEARS(i) >= first .and. YEARS(i) <= last)) cycle
+            if (editions(i)%has_rule(rule) .eqv. (YEARS(i) >= first .and. YEARS(i) <= last)) cycle
             is_passed = .false.
             print '(3a,i0)', 'FAILED: ', rule, ' in Fortran ', YEARS(i)
         end do
