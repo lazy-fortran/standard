@@ -6,6 +6,9 @@ This repository contains:
 1. **ANTLR4 grammars** for all Fortran standards from 1957 to 2028 (working draft)
 2. **LFortran extensions**: F2028 generics base, inline instantiation, and infer mode
 3. **Specifications** for LFortran Standard and LFortran Infer mode
+4. **Bootstrap languages** of [FortOS](https://github.com/lazy-fortran/fortos): A1 and A2 (bytes and assembly), Small and Core (subsets of Fortran 2008)
+
+[docs/languages.md](docs/languages.md) shows all of them and what each builds on.
 
 It is the Lazy Fortran ecosystem source of truth for intended language behavior.
 Implementation work in `fortfront`, `ffc`, `fortrun`, and `fortnb` should align
@@ -45,7 +48,7 @@ LFortran Infer (--infer)
 ## Implementation Status
 
 The grammar documents are intended to be complete for the tracked standards and
-extensions. This table tracks repository parser/grammar coverage;
+extensions. Ordinary statements are still missing in several grammars ([#770](https://github.com/lazy-fortran/standard/issues/770)). This table tracks repository parser/grammar coverage;
 semantic/runtime behavior is tracked separately and is out of scope for this
 parser repository.
 
@@ -94,6 +97,9 @@ make test
 
 | Document | Description |
 |----------|-------------|
+| [Languages](docs/languages.md) | All languages and extensions, and what each builds on |
+| [Seed format, A1, A2](docs/assembly.md) | Bytes and assembly of the FortOS chain |
+| [Small](docs/small.md), [Core](docs/core.md) | Subsets of Fortran 2008 for bootstrapping |
 | [LFortran Standard](docs/lfortran-standard.md) | Stricter Fortran dialect specification (F2028 base) |
 | [LFortran Infer](docs/lfortran-infer.md) | Type inference and infer mode specification |
 | [LFortran Synthesis](docs/lfortran-synthesis.md) | Synthesis: symbolic derivation, contracts, proof obligations, verified generation (proposal) |
