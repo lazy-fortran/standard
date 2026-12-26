@@ -87,5 +87,6 @@ the same where they overlap.
 |---|---|
 | analysis, contracts, markers, level *checked* | in use |
 | level *strict* | first version, incomplete. An index, substring or product about which the analysis knows nothing is not reported yet ([issue](https://github.com/lazy-fortran/fortfront/issues/3175)), so passing is no proof. Many possible findings in larger programs are false alarms |
+| the same analysis on the new front end, every place either proven or reported | planned in [fortcheck](https://github.com/lazy-fortran/fortcheck/blob/main/PLAN.md) |
 | run-time check by ffc where a proof is missing | planned |
 | proof that the analysis itself is right | none |
