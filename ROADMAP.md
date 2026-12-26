@@ -56,7 +56,8 @@ draft (`template`, deferred types, constants and procedures, `requirement`,
 [fortplate](https://github.com/lazy-fortran/fortplate) into committed Fortran
 2018. The procedure generics, inline instantiation and traits proposed here
 are not used in library code until a compiler implements them (Chris,
-2026-12-15).
+2026-12-15). ffc implements the templates of the draft first and traits
+afterwards as an extension, on the same mechanism.
 
 Array shape/rank and explicit broadcasting: [normative contract](docs/arrays-proposal.md)
 and `tools/array_contracts_checker.py` reference evaluator (#745).
