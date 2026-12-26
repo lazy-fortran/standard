@@ -19,6 +19,7 @@ then holds the address of a table with five addresses of 8 bytes:
 | 20 | stop | status | does not return |
 
 The operations keep `t1` to `t7` and the stack pointer. Of the other x86-64 registers they keep `rbx` and `rbp`. A program that returns stops with status 0. The code is read-only.
+On RISC-V they keep `x8`, `x9`, `x26` and `x27`, and the return address is on the stack as on x86-64. A program starts at a multiple of 4 there.
 The same program runs under Linux, where a starter supplies the table, and without an operating system, where the start code does.
 
 ## Seed format
@@ -31,13 +32,14 @@ Pairs of digits, one pair per byte, separated by spaces, tabs or line ends.
 |---|---|
 | `48` | one byte |
 | `:name` | the name stands for the present position |
-| `>name` | 4 bytes, lowest first: position of the name minus the position behind these 4 bytes |
+| `>name` | x86-64: 4 bytes, lowest first: position of the name minus the position behind these 4 bytes |
+| | RISC-V: the last 3 bytes of the instruction `jal`. The first one stands before it: `6f` jumps, `ef` calls |
 
 A name ends at a space, tab or line end, is defined once and may be used before its definition. Space, tab and line end separate the forms.
 
 ## A2
 
-One statement per line. Bytes, `:name` and `>name` as in A1, bytes also several per line. In addition:
+One statement per line. Bytes, `:name` and, for every processor, the 4 bytes of `>name` as in A1 for x86-64, bytes also several per line. In addition:
 
 - `"text"` writes the characters between the quotes. There is no escape character.
 - An instruction with its operands, separated by spaces.
@@ -63,7 +65,7 @@ as 32 bits with sign: `fffffff8` is -8. `a`, `b` are registers, `n` numbers.
 | `jump_equal a b name`, `jump_not_equal`, `jump_less`, `jump_less_equal` | jump if a == b, a /= b, a < b, a <= b with sign |
 | `jump_is a n name`, `jump_is_not a n name` | jump if a == n, a /= n |
 | `call name`, `call_address a`, `return` | |
-| `jump_address a` | |
+| `jump_address a` | on RISC-V to the next multiple of 4, so an address behind a text is allowed |
 | `push a`, `pop a` | 8 bytes on the stack, which grows downwards |
 | `stack_to a`, `stack_from a` | a = stack pointer, stack pointer = a |
 | `reserve n`, `drop n` | stack pointer minus n, plus n |
@@ -71,5 +73,11 @@ as 32 bits with sign: `fffffff8` is -8. `a`, `b` are registers, `n` numbers.
 
 A2 has no macros, constants, expressions or included files.
 
+The language is the same for every processor, so a text without bytes as instructions, such as the output of F0 and F1, can be translated for each.
+
 On x86-64, `t0` to `t7` are `r8` to `r15`. `divide`, `remainder`, shifts and comparisons change `rax`, `rcx` and `rdx`. Instructions
 that A2 does not know, such as those for page tables, are written as bytes.
+
+On RISC-V with 64 bits (RV64IM), `t0` to `t7` are `x18` to `x25`. The other instructions change `x1` and `x5` only. Instructions and names stand at multiples
+of 4, and A2 inserts zeros before them. Jumps and calls reach 1 MB in both directions, beyond that is an error. Division by zero gives -1 as quotient
+and `a` as remainder, where x86-64 stops the program.
