@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small and Core are subsets of Fortran 2008: a strict compiler accepts their examples."""
+"""Small and Core are subsets of Fortran 2008 and 2023: a strict compiler accepts their examples."""
 
 from __future__ import annotations
 
@@ -15,9 +15,10 @@ SOURCES = sorted((FIXTURES / "Small").glob("*.f90")) + sorted((FIXTURES / "Core"
 
 
 @pytest.mark.skipif(shutil.which("gfortran") is None, reason="gfortran not available")
+@pytest.mark.parametrize("standard", ["f2008", "f2018", "f2023"])
 @pytest.mark.parametrize("source", SOURCES, ids=lambda path: path.stem)
-def test_is_fortran_2008(source: Path, tmp_path: Path) -> None:
-    command = ["gfortran", "-std=f2008", "-Wall", "-Werror", "-c", str(source)]
+def test_is_standard_fortran(source: Path, standard: str, tmp_path: Path) -> None:
+    command = ["gfortran", f"-std={standard}", "-pedantic", "-Wall", "-Werror", "-c", str(source)]
     result = subprocess.run(command, cwd=tmp_path, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
 

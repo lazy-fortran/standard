@@ -1,6 +1,6 @@
 # Core
 
-Subset of Fortran 2008 in which the kernel of [FortOS](https://github.com/lazy-fortran/fortos) and the new
+Subset of Fortran 2023, without anything newer than Fortran 2008, in which the kernel of [FortOS](https://github.com/lazy-fortran/fortos) and the new
 [ffc](https://github.com/lazy-fortran/ffc) and [FortFront](https://github.com/lazy-fortran/fortfront) are written. F1 translates it. Core contains [Small](small.md).
 Everything here has its standard meaning. What is not listed is rejected.
 
@@ -53,4 +53,4 @@ statements, such as `if` or `stop`, are not names of variables.
 
 An addition needs a use that shortens ffc by more lines than it costs in F1.
 A test program with records, buffers, recursion, `select case` and `move_alloc` in this style gives the
-same output with gfortran 16, Flang 23 and LFortran. Every file is also compiled with `gfortran -std=f2008 -Wall -Werror`, Flang and LFortran.
+same output with gfortran 16, Flang 23 and LFortran. Every file is also compiled with `gfortran -Wall -Werror` with `-std=f2008` and `-std=f2023`, Flang and LFortran.

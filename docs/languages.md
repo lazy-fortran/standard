@@ -8,7 +8,7 @@ bytes
   └─ A1          bytes with labels
        └─ A2     assembly                        machine side, not Fortran
 ════════════════════════════════════════════════════════════════════════
-Small  ⊂  Core  ⊂  Fortran 2008  ⊂  Fortran 2018  ⊂  Fortran 2023        standard Fortran
+Small  ⊂  Core  ⊂  Fortran 2008  →  Fortran 2018  →  Fortran 2023        standard Fortran
                                                           │
                                           Fortran 2028 working draft
                                                           │
@@ -20,8 +20,10 @@ Small  ⊂  Core  ⊂  Fortran 2008  ⊂  Fortran 2018  ⊂  Fortran 2023       
 ```
 
 `⊂` means that every valid program of the left language is a valid program of the right one with the
-same meaning. Fortran 1957 to 2008 follow each other as described in the
-[grammar inheritance](../README.md#grammar-inheritance), with the deletions made by each standard.
+same meaning. `→` is the next standard. It keeps nearly all of its predecessor: Fortran 2018 deletes the arithmetic `if`
+and the `do` loop without `end do` or `continue`. Small and Core use nothing deleted or obsolescent, so their programs are valid
+in Fortran 2008, 2018 and 2023. The older standards follow each other as described in the
+[grammar inheritance](../README.md#grammar-inheritance).
 
 ## Definitions
 
@@ -30,8 +32,8 @@ same meaning. Fortran 1957 to 2008 follow each other as described in the
 | seed format | bytes with comments | | [assembly.md](assembly.md#seed-format) | seed | A1 |
 | A1 | bytes with labels | seed format | [assembly.md](assembly.md#a1) | A1 | A2 |
 | A2 | assembly for x86-64 | A1 | [assembly.md](assembly.md#a2) | A2 | F0, hardware code, output of F0 and F1 |
-| Small | subset of Fortran | Fortran 2008 | [small.md](small.md) | F0, any Fortran compiler | F1 |
-| Core | subset of Fortran | Small, Fortran 2008 | [core.md](core.md) | F1, ffc, any Fortran compiler | kernel of FortOS, new ffc and FortFront |
+| Small | subset of Fortran | Fortran 2008 to 2023 | [small.md](small.md) | F0, any Fortran compiler | F1 |
+| Core | subset of Fortran | Small, Fortran 2008 to 2023 | [core.md](core.md) | F1, ffc, any Fortran compiler | kernel of FortOS, new ffc and FortFront |
 | Fortran 1957 to 2023 | standard | predecessor | ISO, ANSI and IBM documents, [grammars](../grammars/src) | ffc, by [stages](https://github.com/lazy-fortran/ffc/blob/main/PLAN.md) | programs |
 | Fortran 2028 | working draft | Fortran 2023 | J3/26-007, [grammar](../grammars/src) | templates by [fortplate](https://github.com/lazy-fortran/fortplate) | generic libraries |
 | LFortran Standard | stricter dialect | Fortran 2028 | [lfortran-standard.md](lfortran-standard.md) | FortFront, ffc | programs |
