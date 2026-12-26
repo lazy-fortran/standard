@@ -11,7 +11,7 @@ program show_language
 
     call get_command_argument(1, name)
     call get_command_argument(2, other)
-    if (name == '') error stop 'usage: show_language 1990 ... 2028 | core | lfortran [another one]'
+    if (name == '') error stop 'usage: show_language 1956 | 1958 | 1966 | 1977 | 1990 ... 2028 | core | lfortran [another one]'
     g = language(name)
     if (other /= '') then
         print '(a)', changes(g, language(other))
