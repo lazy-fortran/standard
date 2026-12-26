@@ -4,6 +4,10 @@
 
 | Document | Description |
 |----------|-------------|
+| [languages.md](languages.md) | All languages and extensions, and what each builds on |
+| [assembly.md](assembly.md) | Seed format, A1 and A2: bytes and assembly of the FortOS chain |
+| [small.md](small.md) | Small: subset of Fortran 2008 in which F1 is written |
+| [core.md](core.md) | Core: subset of Fortran 2008 in which the FortOS kernel and ffc are written |
 | [lfortran-standard.md](lfortran-standard.md) | LFortran Standard: stricter Fortran dialect (F2028 base) |
 | [lfortran-infer.md](lfortran-infer.md) | LFortran Infer: type inference mode |
 | [lfortran-synthesis.md](lfortran-synthesis.md) | LFortran Synthesis: symbolic derivation, contracts, proof obligations, verified generation (proposal #756) |
