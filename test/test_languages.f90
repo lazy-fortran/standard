@@ -7,12 +7,12 @@ program test_languages
     logical :: is_passed = .true.
 
     ! B.1 of Fortran 95: deleted from Fortran 90
-    call expect_years('pause-stmt', 1990, 1990)
-    call expect_years('assign-stmt', 1990, 1990)
-    call expect_years('assigned-goto-stmt', 1990, 1990)
+    call expect_years('pause-stmt', 1956, 1990)
+    call expect_years('assign-stmt', 1956, 1990)
+    call expect_years('assigned-goto-stmt', 1956, 1990)
     ! B.2 of Fortran 2018: deleted from Fortran 2008
-    call expect_years('arithmetic-if-stmt', 1990, 2008)
-    call expect_years('nonblock-do-construct', 1990, 2008)
+    call expect_years('arithmetic-if-stmt', 1956, 2008)
+    call expect_years('nonblock-do-construct', 1956, 2008)
     ! new features
     call expect_years('forall-construct', 1995, 2028)
     call expect_years('type-bound-procedure-part', 2003, 2028)
@@ -25,9 +25,28 @@ program test_languages
     call expect_years('conditional-expr', 2023, 2028)
     call expect_years('enumeration-type-def', 2023, 2028)
     call expect_years('template-construct', 2028, 2028)
-    call expect_years('program-stmt', 1990, 2028)
+    call expect_years('program-stmt', 1977, 2028)
+    ! statements that the texts describe or do not have
+    call expect_years('if-construct', 1977, 2028)
+    call expect_years('parameter-stmt', 1977, 2028)
+    call expect_years('save-stmt', 1977, 2028)
+    call expect_years('open-stmt', 1977, 2028)
+    call expect_years('char-literal-constant', 1977, 2028)
+    call expect_years('data-stmt', 1966, 2028)
+    call expect_years('type-declaration-stmt', 1966, 2028)
+    call expect_years('subroutine-stmt', 1958, 2028)
+    call expect_years('common-stmt', 1958, 2028)
+    call expect_years('assignment-stmt', 1956, 2028)
+    call expect_years('module', 1990, 2028)
+    call expect_years('case-construct', 1990, 2028)
+    call expect_years('frequency-stmt', 1956, 1958)
+    call expect_years('hollerith-constant', 1958, 1966)
 
     ! What is left are rules that only constraints use
+    call expect_check('1956', check(fortran(1956), GIVEN), '')
+    call expect_check('1958', check(fortran(1958), GIVEN), unused('character logical-variable char-variable'))
+    call expect_check('1966', check(fortran(1966), GIVEN), unused('character logical-variable char-variable'))
+    call expect_check('1977', check(fortran(1977), GIVEN), unused('character logical-variable char-variable'))
     call expect_check('1990', check(fortran(1990), GIVEN), unused('character logical-variable char-variable'))
     call expect_check('1995', check(fortran(1995), GIVEN), unused('character logical-variable char-variable'))
     call expect_check('2003', check(fortran(2003), GIVEN), unused('character logical-variable dtv-type-spec'))
@@ -47,7 +66,7 @@ contains
     subroutine expect_years(rule, first, last)
         character(len=*), intent(in) :: rule
         integer, intent(in) :: first, last
-        integer, parameter :: YEARS(7) = [1990, 1995, 2003, 2008, 2018, 2023, 2028]
+        integer, parameter :: YEARS(11) = [1956, 1958, 1966, 1977, 1990, 1995, 2003, 2008, 2018, 2023, 2028]
         type(grammar) :: g
         integer :: i
         do i = 1, size(YEARS)
