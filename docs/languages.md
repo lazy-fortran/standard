@@ -57,7 +57,7 @@ An extension adds to one language of the table and is not a language of its own.
 
 | Name | Meaning |
 |---|---|
-| [Safe Fortran](https://github.com/lazy-fortran/fortfront/blob/main/docs/architecture/SAFETY_ANALYSIS.md) | static analysis of standard Fortran and Lazy Fortran. It changes neither syntax nor meaning |
+| [Safe Fortran](safe-fortran.md) | subset of standard Fortran and Lazy Fortran without memory errors and data races, in three levels. Contracts and markers are comments, C counts as unsafe |
 | preprocessor | mode of ffc for `.F90` files, applied before Fortran is read |
 | C | mode of [ffc](https://github.com/lazy-fortran/ffc/blob/main/DESIGN.md) for C files with its own grammar, planned. Not part of Fortran and not defined here |
 
