@@ -56,10 +56,11 @@ end program count_lines
 ## Rules
 
 1. Lower case outside of comments and text. One statement per line, continued with `&` at the end of the line.
-   Names have at most 63 characters.
+   Names have at most 63 characters. Words that begin a statement and names of functions in the table are not used as names of variables.
 2. All declarations of a unit stand before its first statement. `end` is followed by a space and the kind of block, for procedures and the program also by the name.
 3. An array is used by element only. It is not an argument.
-4. A step in `do` is a number, with `-` allowed.
+4. The variable of `do` is an integer without index that is no dummy argument. The step is a number or constant, with `-` allowed.
+   At most 8 loops stand inside each other, and a procedure has at most 14 arguments.
 5. Conditions are evaluated completely. One that protects an index is a separate `if`.
 6. Functions have no side effects. The order of evaluation then does not matter.
 7. No result outside the range of 32 bits.
