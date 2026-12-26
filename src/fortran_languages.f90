@@ -12,34 +12,30 @@ module fortran_languages
     !> A line long enough for each way that is written here.
     integer, parameter :: W = 100
 
-    ! Features are the rules that only they need. What needs these rules goes with them.
+    ! Features: words of the language and rules. What needs them goes with them.
     character(len=*), parameter :: OLD_FORMS = &
-        'data-stmt common-stmt equivalence-stmt namelist-stmt block-data entry-stmt stmt-function-stmt '// &
-        'implicit-spec dimension-stmt arithmetic-if-stmt computed-goto-stmt goto-stmt label-do-stmt '// &
-        'nonblock-do-construct continue-stmt alt-return-spec format-stmt '
-    character(len=*), parameter :: ATTRIBUTES_APART = &
-        'allocatable-stmt asynchronous-stmt bind-stmt intent-stmt intrinsic-stmt optional-stmt parameter-stmt '// &
-        'protected-stmt save-stmt value-stmt volatile-stmt '
+        'DATA COMMON EQUIVALENCE NAMELIST ENTRY CONTINUE FORMAT GO DOUBLE implicit-spec stmt-function-stmt '// &
+        'arithmetic-if-stmt label-do-stmt alt-return-spec char-length external-subprogram '
+    character(len=*), parameter :: ATTRIBUTES = &
+        'ASYNCHRONOUS BIND CONTIGUOUS DIMENSION OPTIONAL PROTECTED SAVE VALUE VOLATILE '// &
+        'allocatable-stmt intent-stmt intrinsic-stmt parameter-stmt '
     character(len=*), parameter :: COARRAYS = &
-        'image-selector coarray-spec allocate-coarray-spec codimension-stmt critical-construct sync-all-stmt '// &
-        'sync-images-stmt sync-memory-stmt lock-stmt unlock-stmt '
+        'CODIMENSION CRITICAL SYNC LOCK UNLOCK image-selector coarray-spec allocate-coarray-spec '
     character(len=*), parameter :: POINTERS = &
-        'pointer-stmt target-stmt pointer-assignment-stmt nullify-stmt null-init initial-data-target '// &
-        'proc-component-def-stmt proc-component-ref proc-decl '
+        'POINTER TARGET NULLIFY pointer-assignment-stmt null-init initial-data-target proc-component-ref '
     character(len=*), parameter :: OBJECTS = &
-        'type-bound-procedure-part select-type-construct type-param-def-stmt type-param-inquiry sequence-stmt '// &
-        'private-components-stmt structure-constructor '
+        'CLASS ABSTRACT EXTENDS SEQUENCE PROCEDURE type-bound-procedure-part select-type-construct type-param-def-stmt '// &
+        'type-param-inquiry type-param-spec private-components-stmt structure-constructor '
     character(len=*), parameter :: ARRAY_STATEMENTS = &
-        'where-stmt where-construct forall-stmt forall-construct ac-implied-do '
+        'WHERE FORALL CONCURRENT ac-implied-do '
     character(len=*), parameter :: OTHER_BLOCKS = &
-        'associate-construct block-construct enum-def submodule import-stmt '
+        'ASSOCIATE BLOCK ENUM SUBMODULE IMPORT ERROR '
     character(len=*), parameter :: OWN_OPERATORS = &
-        'defined-unary-op defined-binary-op extended-intrinsic-op procedure-stmt '
+        'OPERATOR ASSIGNMENT defined-unary-op defined-binary-op concat-op '
     character(len=*), parameter :: INPUT_OUTPUT = &
-        'open-stmt close-stmt read-stmt write-stmt print-stmt wait-stmt backspace-stmt endfile-stmt '// &
-        'rewind-stmt flush-stmt inquire-stmt defined-io-generic-spec '
+        'OPEN CLOSE READ WRITE PRINT WAIT BACKSPACE ENDFILE REWIND FLUSH INQUIRE '
     character(len=*), parameter :: OTHER_NUMBERS = &
-        'real-literal-constant complex-literal-constant boz-literal-constant power-op complex-part-designator '
+        'REAL COMPLEX real-literal-constant complex-literal-constant boz-literal-constant power-op complex-part-designator '
 
 contains
 
@@ -64,51 +60,36 @@ contains
     !> Core, in which our compilers are written (docs/core.md).
     function core() result(g)
         type(grammar) :: g
-        g = fortran(2008) - (OLD_FORMS//ATTRIBUTES_APART//COARRAYS//POINTERS//OBJECTS//ARRAY_STATEMENTS//OTHER_BLOCKS// &
-            OWN_OPERATORS//INPUT_OUTPUT//OTHER_NUMBERS//'concat-op error-stop-stmt separate-module-subprogram')
+        g = fortran(2008) - (OLD_FORMS//ATTRIBUTES//COARRAYS//POINTERS//OBJECTS//ARRAY_STATEMENTS//OTHER_BLOCKS// &
+            OWN_OPERATORS//INPUT_OUTPUT//OTHER_NUMBERS//'ELEMENTAL IMPURE PURE STAT ERRMSG MOLD SOURCE '// &
+            'type-spec keyword assumed-size-spec')
+        g = g - [character(len=W) :: &
+            'attr-spec = INTRINSIC', &
+            'component-attr-spec = access-spec', &
+            'declaration-type-spec = TYPE ( intrinsic-type-spec )', &
+            'dummy-arg = *', &
+            'entity-decl = function-name', &
+            'prefix-spec = MODULE', &
+            'prefix-spec = declaration-type-spec', &
+            'procedure-designator = data-ref % binding-name', &
+            'stop-code = scalar-default-char-constant-expr', &
+            'variable = expr']
         g = g .only. [character(len=W) :: &
-            'declaration-type-spec = intrinsic-type-spec', &
-            'declaration-type-spec = TYPE ( derived-type-spec )', &
-            'derived-type-spec = type-name', &
+            'array-constructor = lbracket ac-spec rbracket', &
+            'char-selector = length-selector', &
             'derived-type-stmt = TYPE [ , access-spec ] :: type-name', &
+            'end-interface-stmt = END INTERFACE', &
+            'implied-shape-spec = *', &
+            'interface-stmt = INTERFACE', &
             'intrinsic-type-spec = INTEGER [ kind-selector ]', &
             'intrinsic-type-spec = LOGICAL', &
             'intrinsic-type-spec = CHARACTER char-selector', &
-            'char-selector = length-selector', &
             'length-selector = ( LEN = type-param-value )', &
-            'component-attr-spec = ALLOCATABLE', &
-            'attr-spec = access-spec', &
-            'attr-spec = ALLOCATABLE', &
-            'attr-spec = INTENT ( intent-spec )', &
-            'attr-spec = PARAMETER', &
-            'attr-spec = EXTERNAL', &
-            'array-spec = explicit-shape-spec-list', &
-            'array-spec = assumed-shape-spec-list', &
-            'array-spec = implied-shape-spec-list', &
-            'implied-shape-spec = *', &
-            'component-array-spec = explicit-shape-spec-list', &
-            'component-array-spec = deferred-shape-spec-list', &
-            'entity-decl = object-name [ ( array-spec ) ] [ initialization ]', &
-            'component-decl = component-name [ ( component-array-spec ) ] [ component-initialization ]', &
-            'array-constructor = lbracket ac-value-list rbracket', &
-            'generic-spec = generic-name', &
-            'interface-stmt = INTERFACE', &
-            'end-interface-stmt = END INTERFACE', &
-            'only = generic-spec', &
-            'only = rename', &
-            'variable = designator', &
             'loop-control = do-variable = scalar-int-expr , scalar-int-expr [ , scalar-int-expr ]', &
             'loop-control = WHILE ( scalar-logical-expr )', &
-            'allocate-stmt = ALLOCATE ( allocation-list )', &
-            'deallocate-stmt = DEALLOCATE ( allocate-object-list )', &
-            'procedure-designator = procedure-name', &
-            'actual-arg-spec = actual-arg', &
-            'prefix-spec = RECURSIVE', &
-            'suffix = RESULT ( result-name )', &
-            'dummy-arg = dummy-arg-name', &
-            'return-stmt = RETURN', &
-            'stop-stmt = STOP [ stop-code ]', &
-            'stop-code = scalar-int-constant-expr']
+            'only = generic-spec', &
+            'only = rename', &
+            'return-stmt = RETURN']
     end function core
 
     !> Fortran with the inference of LFortran (docs/lfortran-infer.md): a script needs no program unit,
