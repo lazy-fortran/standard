@@ -1,0 +1,1036 @@
+! The syntax rules of Fortran 2023, from the draft J3/24-007, one line for each way to read a rule:
+!   number, name = parts.  CAPITALS: a word.  [ ]: may be missing.  ...: any number of times.  ;: end of a statement.  { }: [ ] of an array.
+! xyz-list, xyz-name and scalar-xyz are defined by the rules R401 to R403. Constraints are not part of it.
+! The parser of FortFront is made from this file.
+R401 xyz-list = xyz [ , xyz ] ...
+R402 xyz-name = name
+R403 scalar-xyz = xyz
+R501 program = program-unit ; [ program-unit ] ...
+R502 program-unit = main-program
+R502 program-unit = external-subprogram
+R502 program-unit = module
+R502 program-unit = submodule
+R502 program-unit = block-data
+R503 external-subprogram = function-subprogram
+R503 external-subprogram = subroutine-subprogram
+R504 specification-part = [ use-stmt ] ... ; [ import-stmt ] ... ; [ implicit-part ] ; [ declaration-construct ] ...
+R505 implicit-part = [ implicit-part-stmt ] ... ; implicit-stmt
+R506 implicit-part-stmt = implicit-stmt
+R506 implicit-part-stmt = parameter-stmt
+R506 implicit-part-stmt = format-stmt
+R506 implicit-part-stmt = entry-stmt
+R507 declaration-construct = specification-construct
+R507 declaration-construct = data-stmt
+R507 declaration-construct = format-stmt
+R507 declaration-construct = entry-stmt
+R507 declaration-construct = stmt-function-stmt
+R508 specification-construct = derived-type-def
+R508 specification-construct = enum-def
+R508 specification-construct = enumeration-type-def
+R508 specification-construct = generic-stmt
+R508 specification-construct = interface-block
+R508 specification-construct = parameter-stmt
+R508 specification-construct = procedure-declaration-stmt
+R508 specification-construct = other-specification-stmt
+R508 specification-construct = type-declaration-stmt
+R509 execution-part = executable-construct ; [ execution-part-construct ] ...
+R510 execution-part-construct = executable-construct
+R510 execution-part-construct = format-stmt
+R510 execution-part-construct = entry-stmt
+R510 execution-part-construct = data-stmt
+R511 internal-subprogram-part = contains-stmt ; [ internal-subprogram ] ...
+R512 internal-subprogram = function-subprogram
+R512 internal-subprogram = subroutine-subprogram
+R513 other-specification-stmt = access-stmt
+R513 other-specification-stmt = allocatable-stmt
+R513 other-specification-stmt = asynchronous-stmt
+R513 other-specification-stmt = bind-stmt
+R513 other-specification-stmt = codimension-stmt
+R513 other-specification-stmt = contiguous-stmt
+R513 other-specification-stmt = dimension-stmt
+R513 other-specification-stmt = external-stmt
+R513 other-specification-stmt = intent-stmt
+R513 other-specification-stmt = intrinsic-stmt
+R513 other-specification-stmt = namelist-stmt
+R513 other-specification-stmt = optional-stmt
+R513 other-specification-stmt = pointer-stmt
+R513 other-specification-stmt = protected-stmt
+R513 other-specification-stmt = save-stmt
+R513 other-specification-stmt = target-stmt
+R513 other-specification-stmt = volatile-stmt
+R513 other-specification-stmt = value-stmt
+R513 other-specification-stmt = common-stmt
+R513 other-specification-stmt = equivalence-stmt
+R514 executable-construct = action-stmt
+R514 executable-construct = associate-construct
+R514 executable-construct = block-construct
+R514 executable-construct = case-construct
+R514 executable-construct = change-team-construct
+R514 executable-construct = critical-construct
+R514 executable-construct = do-construct
+R514 executable-construct = if-construct
+R514 executable-construct = select-rank-construct
+R514 executable-construct = select-type-construct
+R514 executable-construct = where-construct
+R514 executable-construct = forall-construct
+R515 action-stmt = allocate-stmt
+R515 action-stmt = assignment-stmt
+R515 action-stmt = backspace-stmt
+R515 action-stmt = call-stmt
+R515 action-stmt = close-stmt
+R515 action-stmt = continue-stmt
+R515 action-stmt = cycle-stmt
+R515 action-stmt = deallocate-stmt
+R515 action-stmt = endfile-stmt
+R515 action-stmt = error-stop-stmt
+R515 action-stmt = event-post-stmt
+R515 action-stmt = event-wait-stmt
+R515 action-stmt = exit-stmt
+R515 action-stmt = fail-image-stmt
+R515 action-stmt = flush-stmt
+R515 action-stmt = form-team-stmt
+R515 action-stmt = goto-stmt
+R515 action-stmt = if-stmt
+R515 action-stmt = inquire-stmt
+R515 action-stmt = lock-stmt
+R515 action-stmt = notify-wait-stmt
+R515 action-stmt = nullify-stmt
+R515 action-stmt = open-stmt
+R515 action-stmt = pointer-assignment-stmt
+R515 action-stmt = print-stmt
+R515 action-stmt = read-stmt
+R515 action-stmt = return-stmt
+R515 action-stmt = rewind-stmt
+R515 action-stmt = stop-stmt
+R515 action-stmt = sync-all-stmt
+R515 action-stmt = sync-images-stmt
+R515 action-stmt = sync-memory-stmt
+R515 action-stmt = sync-team-stmt
+R515 action-stmt = unlock-stmt
+R515 action-stmt = wait-stmt
+R515 action-stmt = where-stmt
+R515 action-stmt = write-stmt
+R515 action-stmt = computed-goto-stmt
+R515 action-stmt = forall-stmt
+R516 keyword = name
+R601 alphanumeric-character = letter
+R601 alphanumeric-character = digit
+R601 alphanumeric-character = underscore
+R602 underscore = _
+R603 name = letter [ alphanumeric-character ] ...
+R604 constant = literal-constant
+R604 constant = named-constant
+R605 literal-constant = int-literal-constant
+R605 literal-constant = real-literal-constant
+R605 literal-constant = complex-literal-constant
+R605 literal-constant = logical-literal-constant
+R605 literal-constant = char-literal-constant
+R605 literal-constant = boz-literal-constant
+R606 named-constant = name
+R607 int-constant = constant
+R608 intrinsic-operator = power-op
+R608 intrinsic-operator = mult-op
+R608 intrinsic-operator = add-op
+R608 intrinsic-operator = concat-op
+R608 intrinsic-operator = rel-op
+R608 intrinsic-operator = not-op
+R608 intrinsic-operator = and-op
+R608 intrinsic-operator = or-op
+R608 intrinsic-operator = equiv-op
+R609 defined-operator = defined-unary-op
+R609 defined-operator = defined-binary-op
+R609 defined-operator = extended-intrinsic-op
+R610 extended-intrinsic-op = intrinsic-operator
+R611 label = digit [ digit [ digit [ digit [ digit ] ] ] ]
+R701 type-param-value = scalar-int-expr
+R701 type-param-value = *
+R701 type-param-value = :
+R702 type-spec = intrinsic-type-spec
+R702 type-spec = derived-type-spec
+R702 type-spec = enum-type-spec
+R702 type-spec = enumeration-type-spec
+R703 declaration-type-spec = intrinsic-type-spec
+R703 declaration-type-spec = TYPE ( intrinsic-type-spec )
+R703 declaration-type-spec = TYPE ( derived-type-spec )
+R703 declaration-type-spec = TYPE ( enum-type-spec )
+R703 declaration-type-spec = TYPE ( enumeration-type-spec )
+R703 declaration-type-spec = CLASS ( derived-type-spec )
+R703 declaration-type-spec = CLASS ( * )
+R703 declaration-type-spec = TYPE ( * )
+R703 declaration-type-spec = TYPEOF ( data-ref )
+R703 declaration-type-spec = CLASSOF ( data-ref )
+R704 intrinsic-type-spec = integer-type-spec
+R704 intrinsic-type-spec = REAL [ kind-selector ]
+R704 intrinsic-type-spec = DOUBLE PRECISION
+R704 intrinsic-type-spec = COMPLEX [ kind-selector ]
+R704 intrinsic-type-spec = CHARACTER [ char-selector ]
+R704 intrinsic-type-spec = LOGICAL [ kind-selector ]
+R705 integer-type-spec = INTEGER [ kind-selector ]
+R706 kind-selector = ( [ KIND = ] scalar-int-constant-expr )
+R707 signed-int-literal-constant = [ sign ] int-literal-constant
+R708 int-literal-constant = digit-string [ _ kind-param ]
+R709 kind-param = digit-string
+R709 kind-param = scalar-int-constant-name
+R710 signed-digit-string = [ sign ] digit-string
+R711 digit-string = digit [ digit ] ...
+R712 sign = +
+R712 sign = -
+R713 signed-real-literal-constant = [ sign ] real-literal-constant
+R714 real-literal-constant = significand [ exponent-letter exponent ] [ _ kind-param ]
+R714 real-literal-constant = digit-string exponent-letter exponent [ _ kind-param ]
+R715 significand = digit-string . [ digit-string ]
+R715 significand = . digit-string
+R716 exponent-letter = E
+R716 exponent-letter = D
+R717 exponent = signed-digit-string
+R718 complex-literal-constant = ( real-part , imag-part )
+R719 real-part = signed-int-literal-constant
+R719 real-part = signed-real-literal-constant
+R719 real-part = named-constant
+R720 imag-part = signed-int-literal-constant
+R720 imag-part = signed-real-literal-constant
+R720 imag-part = named-constant
+R721 char-selector = length-selector
+R721 char-selector = ( LEN = type-param-value , KIND = scalar-int-constant-expr )
+R721 char-selector = ( type-param-value , [ KIND = ] scalar-int-constant-expr )
+R721 char-selector = ( KIND = scalar-int-constant-expr [ , LEN = type-param-value ] )
+R722 length-selector = ( [ LEN = ] type-param-value )
+R722 length-selector = * char-length [ , ]
+R723 char-length = ( type-param-value )
+R723 char-length = int-literal-constant
+R724 char-literal-constant = [ kind-param _ ] ' [ rep-char ] ... '
+R724 char-literal-constant = [ kind-param _ ] " [ rep-char ] ... "
+R725 logical-literal-constant = .TRUE. [ _ kind-param ]
+R725 logical-literal-constant = .FALSE. [ _ kind-param ]
+R726 derived-type-def = derived-type-stmt ; [ type-param-def-stmt ] ... ; [ private-or-sequence ] ... ; [ component-part ] ; [ type-bound-procedure-part ] ; end-type-stmt
+R727 derived-type-stmt = TYPE [ [ , type-attr-spec-list ] :: ] type-name [ ( type-param-name-list ) ]
+R728 type-attr-spec = ABSTRACT
+R728 type-attr-spec = access-spec
+R728 type-attr-spec = BIND ( C )
+R728 type-attr-spec = EXTENDS ( parent-type-name )
+R729 private-or-sequence = private-components-stmt
+R729 private-or-sequence = sequence-stmt
+R730 end-type-stmt = END TYPE [ type-name ]
+R731 sequence-stmt = SEQUENCE
+R732 type-param-def-stmt = integer-type-spec , type-param-attr-spec :: type-param-decl-list
+R733 type-param-decl = type-param-name [ = scalar-int-constant-expr ]
+R734 type-param-attr-spec = KIND
+R734 type-param-attr-spec = LEN
+R735 component-part = [ component-def-stmt ] ...
+R736 component-def-stmt = data-component-def-stmt
+R736 component-def-stmt = proc-component-def-stmt
+R737 data-component-def-stmt = declaration-type-spec [ [ , component-attr-spec-list ] :: ] component-decl-list
+R738 component-attr-spec = access-spec
+R738 component-attr-spec = ALLOCATABLE
+R738 component-attr-spec = CODIMENSION { coarray-spec }
+R738 component-attr-spec = CONTIGUOUS
+R738 component-attr-spec = DIMENSION ( component-array-spec )
+R738 component-attr-spec = POINTER
+R739 component-decl = component-name [ ( component-array-spec ) ] [ { coarray-spec } ] [ * char-length ] [ component-initialization ]
+R740 component-array-spec = explicit-shape-spec-list
+R740 component-array-spec = deferred-shape-spec-list
+R741 proc-component-def-stmt = PROCEDURE ( [ proc-interface ] ) , proc-component-attr-spec-list :: proc-decl-list
+R742 proc-component-attr-spec = access-spec
+R742 proc-component-attr-spec = NOPASS
+R742 proc-component-attr-spec = PASS [ ( arg-name ) ]
+R742 proc-component-attr-spec = POINTER
+R743 component-initialization = = constant-expr
+R743 component-initialization = => null-init
+R743 component-initialization = => initial-data-target
+R744 initial-data-target = designator
+R745 private-components-stmt = PRIVATE
+R746 type-bound-procedure-part = contains-stmt ; [ binding-private-stmt ] ; [ type-bound-proc-binding ] ...
+R747 binding-private-stmt = PRIVATE
+R748 type-bound-proc-binding = type-bound-procedure-stmt
+R748 type-bound-proc-binding = type-bound-generic-stmt
+R748 type-bound-proc-binding = final-procedure-stmt
+R749 type-bound-procedure-stmt = PROCEDURE [ [ , binding-attr-list ] :: ] type-bound-proc-decl-list
+R749 type-bound-procedure-stmt = PROCEDURE ( interface-name ) , binding-attr-list :: binding-name-list
+R750 type-bound-proc-decl = binding-name [ => procedure-name ]
+R751 type-bound-generic-stmt = GENERIC [ , access-spec ] :: generic-spec => binding-name-list
+R752 binding-attr = access-spec
+R752 binding-attr = DEFERRED
+R752 binding-attr = NON_OVERRIDABLE
+R752 binding-attr = NOPASS
+R752 binding-attr = PASS [ ( arg-name ) ]
+R753 final-procedure-stmt = FINAL [ :: ] final-subroutine-name-list
+R754 derived-type-spec = type-name [ ( type-param-spec-list ) ]
+R755 type-param-spec = [ keyword = ] type-param-value
+R756 structure-constructor = derived-type-spec ( [ component-spec-list ] )
+R757 component-spec = [ keyword = ] component-data-source
+R758 component-data-source = expr
+R758 component-data-source = data-target
+R758 component-data-source = proc-target
+R759 enum-def = enum-def-stmt ; enumerator-def-stmt ; [ enumerator-def-stmt ] ... ; end-enum-stmt
+R760 enum-def-stmt = ENUM , BIND ( C ) [ :: enum-type-name ]
+R761 enumerator-def-stmt = ENUMERATOR [ :: ] enumerator-list
+R762 enumerator = named-constant [ = scalar-int-constant-expr ]
+R763 end-enum-stmt = END ENUM
+R764 enum-type-spec = enum-type-name
+R765 enum-constructor = enum-type-spec ( scalar-expr )
+R766 enumeration-type-def = enumeration-type-stmt ; enumeration-enumerator-stmt ; [ enumeration-enumerator-stmt ] ... ; end-enumeration-type-stmt
+R767 enumeration-type-stmt = ENUMERATION TYPE [ [ , access-spec ] :: ] enumeration-type-name
+R768 enumeration-enumerator-stmt = ENUMERATOR [ :: ] enumerator-name-list
+R769 end-enumeration-type-stmt = END ENUMERATION TYPE [ enumeration-type-name ]
+R770 enumeration-type-spec = enumeration-type-name
+R771 enumeration-constructor = enumeration-type-spec ( scalar-int-expr )
+R772 boz-literal-constant = binary-constant
+R772 boz-literal-constant = octal-constant
+R772 boz-literal-constant = hex-constant
+R773 binary-constant = B ' digit [ digit ] ... '
+R773 binary-constant = B " digit [ digit ] ... "
+R774 octal-constant = O ' digit [ digit ] ... '
+R774 octal-constant = O " digit [ digit ] ... "
+R775 hex-constant = Z ' hex-digit [ hex-digit ] ... '
+R775 hex-constant = Z " hex-digit [ hex-digit ] ... "
+R776 hex-digit = digit
+R776 hex-digit = A
+R776 hex-digit = B
+R776 hex-digit = C
+R776 hex-digit = D
+R776 hex-digit = E
+R776 hex-digit = F
+R777 array-constructor = ( / ac-spec / )
+R777 array-constructor = { ac-spec }
+R778 ac-spec = type-spec ::
+R778 ac-spec = [ type-spec :: ] ac-value-list
+R779 lbracket = [
+R780 rbracket = ]
+R781 ac-value = expr
+R781 ac-value = ac-implied-do
+R782 ac-implied-do = ( ac-value-list , ac-implied-do-control )
+R783 ac-implied-do-control = [ integer-type-spec :: ] ac-do-variable = scalar-int-expr , scalar-int-expr [ , scalar-int-expr ]
+R784 ac-do-variable = do-variable
+R801 type-declaration-stmt = declaration-type-spec [ [ , attr-spec ] ... :: ] entity-decl-list
+R802 attr-spec = access-spec
+R802 attr-spec = ALLOCATABLE
+R802 attr-spec = ASYNCHRONOUS
+R802 attr-spec = CODIMENSION { coarray-spec }
+R802 attr-spec = CONTIGUOUS
+R802 attr-spec = DIMENSION ( array-spec )
+R802 attr-spec = EXTERNAL
+R802 attr-spec = INTENT ( intent-spec )
+R802 attr-spec = INTRINSIC
+R802 attr-spec = language-binding-spec
+R802 attr-spec = OPTIONAL
+R802 attr-spec = PARAMETER
+R802 attr-spec = POINTER
+R802 attr-spec = PROTECTED
+R802 attr-spec = rank-clause
+R802 attr-spec = SAVE
+R802 attr-spec = TARGET
+R802 attr-spec = VALUE
+R802 attr-spec = VOLATILE
+R803 entity-decl = object-name [ ( array-spec ) ] [ { coarray-spec } ] [ * char-length ] [ initialization ]
+R803 entity-decl = function-name [ * char-length ]
+R804 object-name = name
+R805 initialization = = constant-expr
+R805 initialization = => null-init
+R805 initialization = => initial-data-target
+R806 null-init = function-reference
+R807 access-spec = PUBLIC
+R807 access-spec = PRIVATE
+R808 language-binding-spec = BIND ( C [ , NAME = scalar-default-char-constant-expr ] )
+R809 coarray-spec = deferred-coshape-spec-list
+R809 coarray-spec = explicit-coshape-spec
+R810 deferred-coshape-spec = :
+R811 explicit-coshape-spec = [ [ lower-cobound : ] upper-cobound , ] ... [ lower-cobound : ] *
+R812 lower-cobound = specification-expr
+R813 upper-cobound = specification-expr
+R814 array-spec = explicit-shape-spec-list
+R814 array-spec = explicit-shape-bounds-spec
+R814 array-spec = assumed-shape-spec-list
+R814 array-spec = assumed-shape-bounds-spec
+R814 array-spec = deferred-shape-spec-list
+R814 array-spec = assumed-size-spec
+R814 array-spec = implied-shape-spec
+R814 array-spec = implied-shape-or-assumed-size-spec
+R814 array-spec = assumed-rank-spec
+R815 explicit-shape-spec = [ lower-bound : ] upper-bound
+R816 lower-bound = specification-expr
+R817 upper-bound = specification-expr
+R818 explicit-shape-bounds-spec = [ explicit-bounds-expr : ] explicit-bounds-expr
+R818 explicit-shape-bounds-spec = lower-bound : explicit-bounds-expr
+R818 explicit-shape-bounds-spec = explicit-bounds-expr : upper-bound
+R819 explicit-bounds-expr = int-expr
+R820 assumed-shape-spec = [ lower-bound ] :
+R821 assumed-shape-bounds-spec = explicit-bounds-expr :
+R822 deferred-shape-spec = :
+R823 assumed-implied-spec = [ lower-bound : ] *
+R824 assumed-size-spec = explicit-shape-spec-list , assumed-implied-spec
+R825 implied-shape-or-assumed-size-spec = assumed-implied-spec
+R826 implied-shape-spec = assumed-implied-spec , assumed-implied-spec-list
+R827 assumed-rank-spec = ..
+R828 intent-spec = IN
+R828 intent-spec = OUT
+R828 intent-spec = INOUT
+R829 rank-clause = RANK ( scalar-int-constant-expr )
+R830 access-stmt = access-spec [ [ :: ] access-id-list ]
+R831 access-id = access-name
+R831 access-id = generic-spec
+R832 allocatable-stmt = ALLOCATABLE [ :: ] allocatable-decl-list
+R833 allocatable-decl = object-name [ ( array-spec ) ] [ { coarray-spec } ]
+R834 asynchronous-stmt = ASYNCHRONOUS [ :: ] object-name-list
+R835 bind-stmt = language-binding-spec [ :: ] bind-entity-list
+R836 bind-entity = entity-name
+R836 bind-entity = / common-block-name /
+R837 codimension-stmt = CODIMENSION [ :: ] codimension-decl-list
+R838 codimension-decl = coarray-name { coarray-spec }
+R839 contiguous-stmt = CONTIGUOUS [ :: ] object-name-list
+R840 data-stmt = DATA data-stmt-set [ [ , ] data-stmt-set ] ...
+R841 data-stmt-set = data-stmt-object-list / data-stmt-value-list /
+R842 data-stmt-object = variable
+R842 data-stmt-object = data-implied-do
+R843 data-implied-do = ( data-i-do-object-list , [ integer-type-spec :: ] data-i-do-variable = scalar-int-constant-expr , scalar-int-constant-expr [ , scalar-int-constant-expr ] )
+R844 data-i-do-object = array-element
+R844 data-i-do-object = scalar-structure-component
+R844 data-i-do-object = data-implied-do
+R845 data-i-do-variable = do-variable
+R846 data-stmt-value = [ data-stmt-repeat * ] data-stmt-constant
+R847 data-stmt-repeat = scalar-int-constant
+R847 data-stmt-repeat = scalar-int-constant-subobject
+R848 data-stmt-constant = scalar-constant
+R848 data-stmt-constant = scalar-constant-subobject
+R848 data-stmt-constant = signed-int-literal-constant
+R848 data-stmt-constant = signed-real-literal-constant
+R848 data-stmt-constant = null-init
+R848 data-stmt-constant = initial-data-target
+R848 data-stmt-constant = structure-constructor
+R848 data-stmt-constant = enum-constructor
+R848 data-stmt-constant = enumeration-constructor
+R849 int-constant-subobject = constant-subobject
+R850 constant-subobject = designator
+R851 dimension-stmt = DIMENSION [ :: ] array-name ( array-spec ) [ , array-name ( array-spec ) ] ...
+R852 intent-stmt = INTENT ( intent-spec ) [ :: ] dummy-arg-name-list
+R853 optional-stmt = OPTIONAL [ :: ] dummy-arg-name-list
+R854 parameter-stmt = PARAMETER ( named-constant-def-list )
+R855 named-constant-def = named-constant = constant-expr
+R856 pointer-stmt = POINTER [ :: ] pointer-decl-list
+R857 pointer-decl = object-name [ ( deferred-shape-spec-list ) ]
+R857 pointer-decl = procptr-entity-name
+R858 protected-stmt = PROTECTED [ :: ] entity-name-list
+R859 save-stmt = SAVE [ [ :: ] saved-entity-list ]
+R860 saved-entity = object-name
+R860 saved-entity = proc-pointer-name
+R860 saved-entity = / common-block-name /
+R861 proc-pointer-name = name
+R862 target-stmt = TARGET [ :: ] target-decl-list
+R863 target-decl = object-name [ ( array-spec ) ] [ { coarray-spec } ]
+R864 value-stmt = VALUE [ :: ] dummy-arg-name-list
+R865 volatile-stmt = VOLATILE [ :: ] object-name-list
+R866 implicit-stmt = IMPLICIT implicit-spec-list
+R866 implicit-stmt = IMPLICIT NONE [ ( [ implicit-none-spec-list ] ) ]
+R867 implicit-spec = declaration-type-spec ( letter-spec-list )
+R868 letter-spec = letter [ - letter ]
+R869 implicit-none-spec = EXTERNAL
+R869 implicit-none-spec = TYPE
+R870 import-stmt = IMPORT [ [ :: ] import-name-list ]
+R870 import-stmt = IMPORT , ONLY : import-name-list
+R870 import-stmt = IMPORT , NONE
+R870 import-stmt = IMPORT , ALL
+R871 namelist-stmt = NAMELIST / namelist-group-name / namelist-group-object-list [ [ , ] / namelist-group-name / namelist-group-object-list ] ...
+R872 namelist-group-object = variable-name
+R873 equivalence-stmt = EQUIVALENCE equivalence-set-list
+R874 equivalence-set = ( equivalence-object , equivalence-object-list )
+R875 equivalence-object = variable-name
+R875 equivalence-object = array-element
+R875 equivalence-object = substring
+R876 common-stmt = COMMON [ / [ common-block-name ] / ] common-block-object-list [ [ , ] / [ common-block-name ] / common-block-object-list ] ...
+R877 common-block-object = variable-name [ ( array-spec ) ]
+R901 designator = object-name
+R901 designator = array-element
+R901 designator = array-section
+R901 designator = coindexed-named-object
+R901 designator = complex-part-designator
+R901 designator = structure-component
+R901 designator = substring
+R902 variable = designator
+R902 variable = function-reference
+R903 variable-name = name
+R904 logical-variable = variable
+R905 char-variable = variable
+R906 default-char-variable = variable
+R907 int-variable = variable
+R908 substring = parent-string ( substring-range )
+R909 parent-string = scalar-variable-name
+R909 parent-string = array-element
+R909 parent-string = coindexed-named-object
+R909 parent-string = scalar-structure-component
+R909 parent-string = scalar-constant
+R910 substring-range = [ scalar-int-expr ] : [ scalar-int-expr ]
+R911 data-ref = part-ref [ % part-ref ] ...
+R912 part-ref = part-name [ ( section-subscript-list ) ] [ image-selector ]
+R913 structure-component = data-ref
+R914 coindexed-named-object = data-ref
+R915 complex-part-designator = designator % RE
+R915 complex-part-designator = designator % IM
+R916 type-param-inquiry = designator % type-param-name
+R917 array-element = data-ref
+R918 array-section = data-ref [ ( substring-range ) ]
+R918 array-section = complex-part-designator
+R919 subscript = scalar-int-expr
+R920 multiple-subscript = @ int-expr
+R921 section-subscript = subscript
+R921 section-subscript = multiple-subscript
+R921 section-subscript = subscript-triplet
+R921 section-subscript = multiple-subscript-triplet
+R921 section-subscript = vector-subscript
+R922 subscript-triplet = [ subscript ] : [ subscript ] [ : stride ]
+R923 multiple-subscript-triplet = @ [ int-expr ] : [ int-expr ] [ : int-expr ]
+R924 stride = scalar-int-expr
+R925 vector-subscript = int-expr
+R926 image-selector = { cosubscript-list [ , image-selector-spec-list ] }
+R927 cosubscript = scalar-int-expr
+R928 image-selector-spec = NOTIFY = notify-variable
+R928 image-selector-spec = STAT = stat-variable
+R928 image-selector-spec = TEAM = team-value
+R928 image-selector-spec = TEAM_NUMBER = scalar-int-expr
+R929 allocate-stmt = ALLOCATE ( [ type-spec :: ] allocation-list [ , alloc-opt-list ] )
+R930 alloc-opt = ERRMSG = errmsg-variable
+R930 alloc-opt = MOLD = source-expr
+R930 alloc-opt = SOURCE = source-expr
+R930 alloc-opt = STAT = stat-variable
+R931 errmsg-variable = scalar-default-char-variable
+R932 source-expr = expr
+R933 allocation = allocate-object [ ( allocate-shape-spec-list ) ] [ { allocate-coarray-spec } ]
+R933 allocation = ( [ lower-bounds-expr : ] upper-bounds-expr ) [ { allocate-coarray-spec } ]
+R934 allocate-object = variable-name
+R934 allocate-object = structure-component
+R935 allocate-shape-spec = [ lower-bound-expr : ] upper-bound-expr
+R936 lower-bound-expr = scalar-int-expr
+R937 lower-bounds-expr = int-expr
+R938 upper-bound-expr = scalar-int-expr
+R939 upper-bounds-expr = int-expr
+R940 allocate-coarray-spec = [ allocate-coshape-spec-list , ] [ lower-bound-expr : ] *
+R941 allocate-coshape-spec = [ lower-bound-expr : ] upper-bound-expr
+R942 nullify-stmt = NULLIFY ( pointer-object-list )
+R943 pointer-object = variable-name
+R943 pointer-object = structure-component
+R943 pointer-object = proc-pointer-name
+R944 deallocate-stmt = DEALLOCATE ( allocate-object-list [ , dealloc-opt-list ] )
+R945 dealloc-opt = STAT = stat-variable
+R945 dealloc-opt = ERRMSG = errmsg-variable
+R946 stat-variable = scalar-int-variable
+R1001 primary = literal-constant
+R1001 primary = designator
+R1001 primary = array-constructor
+R1001 primary = structure-constructor
+R1001 primary = enum-constructor
+R1001 primary = enumeration-constructor
+R1001 primary = function-reference
+R1001 primary = type-param-inquiry
+R1001 primary = type-param-name
+R1001 primary = ( expr )
+R1001 primary = conditional-expr
+R1002 conditional-expr = ( scalar-logical-expr ? expr [ : scalar-logical-expr ? expr ] ... : expr )
+R1003 level-1-expr = [ defined-unary-op ] primary
+R1004 defined-unary-op = . letter [ letter ] ... .
+R1005 mult-operand = level-1-expr [ power-op mult-operand ]
+R1006 add-operand = [ add-operand mult-op ] mult-operand
+R1007 level-2-expr = [ [ level-2-expr ] add-op ] add-operand
+R1008 power-op = **
+R1009 mult-op = *
+R1009 mult-op = /
+R1010 add-op = +
+R1010 add-op = -
+R1011 level-3-expr = [ level-3-expr concat-op ] level-2-expr
+R1012 concat-op = //
+R1013 level-4-expr = [ level-3-expr rel-op ] level-3-expr
+R1014 rel-op = .EQ.
+R1014 rel-op = .NE.
+R1014 rel-op = .LT.
+R1014 rel-op = .LE.
+R1014 rel-op = .GT.
+R1014 rel-op = .GE.
+R1014 rel-op = ==
+R1014 rel-op = /=
+R1014 rel-op = <
+R1014 rel-op = <=
+R1014 rel-op = >
+R1014 rel-op = >=
+R1015 and-operand = [ not-op ] level-4-expr
+R1016 or-operand = [ or-operand and-op ] and-operand
+R1017 equiv-operand = [ equiv-operand or-op ] or-operand
+R1018 level-5-expr = [ level-5-expr equiv-op ] equiv-operand
+R1019 not-op = .NOT.
+R1020 and-op = .AND.
+R1021 or-op = .OR.
+R1022 equiv-op = .EQV.
+R1022 equiv-op = .NEQV.
+R1023 expr = [ expr defined-binary-op ] level-5-expr
+R1024 defined-binary-op = . letter [ letter ] ... .
+R1025 logical-expr = expr
+R1026 default-char-expr = expr
+R1027 int-expr = expr
+R1028 numeric-expr = expr
+R1029 specification-expr = scalar-int-expr
+R1030 constant-expr = expr
+R1031 default-char-constant-expr = default-char-expr
+R1032 int-constant-expr = int-expr
+R1033 assignment-stmt = variable = expr
+R1034 pointer-assignment-stmt = data-pointer-object [ ( bounds-spec-list ) ] => data-target
+R1034 pointer-assignment-stmt = data-pointer-object ( lower-bounds-expr : ) => data-target
+R1034 pointer-assignment-stmt = data-pointer-object ( bounds-remapping-list ) => data-target
+R1034 pointer-assignment-stmt = data-pointer-object ( lower-bounds-expr : upper-bounds-expr ) => data-target
+R1034 pointer-assignment-stmt = proc-pointer-object => proc-target
+R1035 data-pointer-object = variable-name
+R1035 data-pointer-object = scalar-variable % data-pointer-component-name
+R1036 bounds-spec = lower-bound-expr :
+R1037 bounds-remapping = lower-bound-expr : upper-bound-expr
+R1038 data-target = expr
+R1039 proc-pointer-object = proc-pointer-name
+R1039 proc-pointer-object = proc-component-ref
+R1040 proc-component-ref = scalar-variable % procedure-component-name
+R1041 proc-target = expr
+R1041 proc-target = procedure-name
+R1041 proc-target = proc-component-ref
+R1042 where-stmt = WHERE ( mask-expr ) where-assignment-stmt
+R1043 where-construct = where-construct-stmt ; [ where-body-construct ] ... ; [ masked-elsewhere-stmt ; [ where-body-construct ] ... ] ... ; [ elsewhere-stmt ; [ where-body-construct ] ... ] ; end-where-stmt
+R1044 where-construct-stmt = [ where-construct-name : ] WHERE ( mask-expr )
+R1045 where-body-construct = where-assignment-stmt
+R1045 where-body-construct = where-stmt
+R1045 where-body-construct = where-construct
+R1046 where-assignment-stmt = assignment-stmt
+R1047 mask-expr = logical-expr
+R1048 masked-elsewhere-stmt = ELSEWHERE ( mask-expr ) [ where-construct-name ]
+R1049 elsewhere-stmt = ELSEWHERE [ where-construct-name ]
+R1050 end-where-stmt = END WHERE [ where-construct-name ]
+R1051 forall-construct = forall-construct-stmt ; [ forall-body-construct ] ... ; end-forall-stmt
+R1052 forall-construct-stmt = [ forall-construct-name : ] FORALL concurrent-header
+R1053 forall-body-construct = forall-assignment-stmt
+R1053 forall-body-construct = where-stmt
+R1053 forall-body-construct = where-construct
+R1053 forall-body-construct = forall-construct
+R1053 forall-body-construct = forall-stmt
+R1054 forall-assignment-stmt = assignment-stmt
+R1054 forall-assignment-stmt = pointer-assignment-stmt
+R1055 end-forall-stmt = END FORALL [ forall-construct-name ]
+R1056 forall-stmt = FORALL concurrent-header forall-assignment-stmt
+R1101 block = [ execution-part-construct ] ...
+R1102 associate-construct = associate-stmt ; block ; end-associate-stmt
+R1103 associate-stmt = [ associate-construct-name : ] ASSOCIATE ( association-list )
+R1104 association = associate-name => selector
+R1105 selector = expr
+R1105 selector = variable
+R1106 end-associate-stmt = END ASSOCIATE [ associate-construct-name ]
+R1107 block-construct = block-stmt ; [ block-specification-part ] ; block ; end-block-stmt
+R1108 block-stmt = [ block-construct-name : ] BLOCK
+R1109 block-specification-part = [ use-stmt ] ... ; [ import-stmt ] ... ; [ declaration-construct ] ...
+R1110 end-block-stmt = END BLOCK [ block-construct-name ]
+R1111 change-team-construct = change-team-stmt ; block ; end-change-team-stmt
+R1112 change-team-stmt = [ team-construct-name : ] CHANGE TEAM ( team-value [ , coarray-association-list ] [ , sync-stat-list ] )
+R1113 coarray-association = codimension-decl => selector
+R1114 end-change-team-stmt = END TEAM [ ( [ sync-stat-list ] ) ] [ team-construct-name ]
+R1115 team-value = scalar-expr
+R1116 critical-construct = critical-stmt ; block ; end-critical-stmt
+R1117 critical-stmt = [ critical-construct-name : ] CRITICAL [ ( [ sync-stat-list ] ) ]
+R1118 end-critical-stmt = END CRITICAL [ critical-construct-name ]
+R1119 do-construct = do-stmt ; block ; end-do
+R1120 do-stmt = nonlabel-do-stmt
+R1120 do-stmt = label-do-stmt
+R1121 label-do-stmt = [ do-construct-name : ] DO label [ loop-control ]
+R1122 nonlabel-do-stmt = [ do-construct-name : ] DO [ loop-control ]
+R1123 loop-control = [ , ] do-variable = scalar-int-expr , scalar-int-expr [ , scalar-int-expr ]
+R1123 loop-control = [ , ] WHILE ( scalar-logical-expr )
+R1123 loop-control = [ , ] CONCURRENT concurrent-header concurrent-locality
+R1124 do-variable = scalar-int-variable-name
+R1125 concurrent-header = ( [ integer-type-spec :: ] concurrent-control-list [ , scalar-mask-expr ] )
+R1126 concurrent-control = index-name = concurrent-limit : concurrent-limit [ : concurrent-step ]
+R1127 concurrent-limit = scalar-int-expr
+R1128 concurrent-step = scalar-int-expr
+R1129 concurrent-locality = [ locality-spec ] ...
+R1130 locality-spec = LOCAL ( variable-name-list )
+R1130 locality-spec = LOCAL_INIT ( variable-name-list )
+R1130 locality-spec = REDUCE ( reduce-operation : variable-name-list )
+R1130 locality-spec = SHARED ( variable-name-list )
+R1130 locality-spec = DEFAULT ( NONE )
+R1131 reduce-operation = binary-reduce-op
+R1131 reduce-operation = function-reduction-name
+R1132 binary-reduce-op = +
+R1132 binary-reduce-op = *
+R1132 binary-reduce-op = .AND.
+R1132 binary-reduce-op = .OR.
+R1132 binary-reduce-op = .EQV.
+R1132 binary-reduce-op = .NEQV.
+R1133 end-do = end-do-stmt
+R1133 end-do = continue-stmt
+R1134 end-do-stmt = END DO [ do-construct-name ]
+R1135 cycle-stmt = CYCLE [ do-construct-name ]
+R1136 if-construct = if-then-stmt ; block ; [ else-if-stmt ; block ] ... ; [ else-stmt ; block ] ; end-if-stmt
+R1137 if-then-stmt = [ if-construct-name : ] IF ( scalar-logical-expr ) THEN
+R1138 else-if-stmt = ELSE IF ( scalar-logical-expr ) THEN [ if-construct-name ]
+R1139 else-stmt = ELSE [ if-construct-name ]
+R1140 end-if-stmt = END IF [ if-construct-name ]
+R1141 if-stmt = IF ( scalar-logical-expr ) action-stmt
+R1142 case-construct = select-case-stmt ; [ case-stmt ; block ] ... ; end-select-stmt
+R1143 select-case-stmt = [ case-construct-name : ] SELECT CASE ( case-expr )
+R1144 case-stmt = CASE case-selector [ case-construct-name ]
+R1145 end-select-stmt = END SELECT [ case-construct-name ]
+R1146 case-expr = scalar-expr
+R1147 case-selector = ( case-value-range-list )
+R1147 case-selector = DEFAULT
+R1148 case-value-range = case-value
+R1148 case-value-range = case-value :
+R1148 case-value-range = : case-value
+R1148 case-value-range = case-value : case-value
+R1149 case-value = scalar-constant-expr
+R1150 select-rank-construct = select-rank-stmt ; [ select-rank-case-stmt ; block ] ... ; end-select-rank-stmt
+R1151 select-rank-stmt = [ select-construct-name : ] SELECT RANK ( [ associate-name => ] selector )
+R1152 select-rank-case-stmt = RANK ( scalar-int-constant-expr ) [ select-construct-name ]
+R1152 select-rank-case-stmt = RANK ( * ) [ select-construct-name ]
+R1152 select-rank-case-stmt = RANK DEFAULT [ select-construct-name ]
+R1153 end-select-rank-stmt = END SELECT [ select-construct-name ]
+R1154 select-type-construct = select-type-stmt ; [ type-guard-stmt ; block ] ... ; end-select-type-stmt
+R1155 select-type-stmt = [ select-construct-name : ] SELECT TYPE ( [ associate-name => ] selector )
+R1156 type-guard-stmt = TYPE IS ( type-spec ) [ select-construct-name ]
+R1156 type-guard-stmt = CLASS IS ( derived-type-spec ) [ select-construct-name ]
+R1156 type-guard-stmt = CLASS DEFAULT [ select-construct-name ]
+R1157 end-select-type-stmt = END SELECT [ select-construct-name ]
+R1158 exit-stmt = EXIT [ construct-name ]
+R1159 goto-stmt = GO TO label
+R1160 computed-goto-stmt = GO TO ( label-list ) [ , ] scalar-int-expr
+R1161 continue-stmt = CONTINUE
+R1162 stop-stmt = STOP [ stop-code ] [ , QUIET = scalar-logical-expr ]
+R1163 error-stop-stmt = ERROR STOP [ stop-code ] [ , QUIET = scalar-logical-expr ]
+R1164 stop-code = scalar-default-char-expr
+R1164 stop-code = scalar-int-expr
+R1165 fail-image-stmt = FAIL IMAGE
+R1166 notify-wait-stmt = NOTIFY WAIT ( notify-variable [ , event-wait-spec-list ] )
+R1167 notify-variable = scalar-variable
+R1168 sync-all-stmt = SYNC ALL [ ( [ sync-stat-list ] ) ]
+R1169 sync-stat = STAT = stat-variable
+R1169 sync-stat = ERRMSG = errmsg-variable
+R1170 sync-images-stmt = SYNC IMAGES ( image-set [ , sync-stat-list ] )
+R1171 image-set = int-expr
+R1171 image-set = *
+R1172 sync-memory-stmt = SYNC MEMORY [ ( [ sync-stat-list ] ) ]
+R1173 sync-team-stmt = SYNC TEAM ( team-value [ , sync-stat-list ] )
+R1174 event-post-stmt = EVENT POST ( event-variable [ , sync-stat-list ] )
+R1175 event-variable = scalar-variable
+R1176 event-wait-stmt = EVENT WAIT ( event-variable [ , event-wait-spec-list ] )
+R1177 event-wait-spec = until-spec
+R1177 event-wait-spec = sync-stat
+R1178 until-spec = UNTIL_COUNT = scalar-int-expr
+R1179 form-team-stmt = FORM TEAM ( team-number , team-variable [ , form-team-spec-list ] )
+R1180 team-number = scalar-int-expr
+R1181 team-variable = scalar-variable
+R1182 form-team-spec = NEW_INDEX = scalar-int-expr
+R1182 form-team-spec = sync-stat
+R1183 lock-stmt = LOCK ( lock-variable [ , lock-stat-list ] )
+R1184 lock-stat = ACQUIRED_LOCK = scalar-logical-variable
+R1184 lock-stat = sync-stat
+R1185 unlock-stmt = UNLOCK ( lock-variable [ , sync-stat-list ] )
+R1186 lock-variable = scalar-variable
+R1201 io-unit = file-unit-number
+R1201 io-unit = *
+R1201 io-unit = internal-file-variable
+R1202 file-unit-number = scalar-int-expr
+R1203 internal-file-variable = char-variable
+R1204 open-stmt = OPEN ( connect-spec-list )
+R1205 connect-spec = [ UNIT = ] file-unit-number
+R1205 connect-spec = ACCESS = scalar-default-char-expr
+R1205 connect-spec = ACTION = scalar-default-char-expr
+R1205 connect-spec = ASYNCHRONOUS = scalar-default-char-expr
+R1205 connect-spec = BLANK = scalar-default-char-expr
+R1205 connect-spec = DECIMAL = scalar-default-char-expr
+R1205 connect-spec = DELIM = scalar-default-char-expr
+R1205 connect-spec = ENCODING = scalar-default-char-expr
+R1205 connect-spec = ERR = label
+R1205 connect-spec = FILE = file-name-expr
+R1205 connect-spec = FORM = scalar-default-char-expr
+R1205 connect-spec = IOMSG = iomsg-variable
+R1205 connect-spec = IOSTAT = stat-variable
+R1205 connect-spec = LEADING_ZERO = scalar-default-char-expr
+R1205 connect-spec = NEWUNIT = scalar-int-variable
+R1205 connect-spec = PAD = scalar-default-char-expr
+R1205 connect-spec = POSITION = scalar-default-char-expr
+R1205 connect-spec = RECL = scalar-int-expr
+R1205 connect-spec = ROUND = scalar-default-char-expr
+R1205 connect-spec = SIGN = scalar-default-char-expr
+R1205 connect-spec = STATUS = scalar-default-char-expr
+R1206 file-name-expr = scalar-default-char-expr
+R1207 iomsg-variable = scalar-default-char-variable
+R1208 close-stmt = CLOSE ( close-spec-list )
+R1209 close-spec = [ UNIT = ] file-unit-number
+R1209 close-spec = IOSTAT = stat-variable
+R1209 close-spec = IOMSG = iomsg-variable
+R1209 close-spec = ERR = label
+R1209 close-spec = STATUS = scalar-default-char-expr
+R1210 read-stmt = READ ( io-control-spec-list ) [ input-item-list ]
+R1210 read-stmt = READ format [ , input-item-list ]
+R1211 write-stmt = WRITE ( io-control-spec-list ) [ output-item-list ]
+R1212 print-stmt = PRINT format [ , output-item-list ]
+R1213 io-control-spec = [ UNIT = ] io-unit
+R1213 io-control-spec = [ FMT = ] format
+R1213 io-control-spec = [ NML = ] namelist-group-name
+R1213 io-control-spec = ADVANCE = scalar-default-char-expr
+R1213 io-control-spec = ASYNCHRONOUS = scalar-default-char-constant-expr
+R1213 io-control-spec = BLANK = scalar-default-char-expr
+R1213 io-control-spec = DECIMAL = scalar-default-char-expr
+R1213 io-control-spec = DELIM = scalar-default-char-expr
+R1213 io-control-spec = END = label
+R1213 io-control-spec = EOR = label
+R1213 io-control-spec = ERR = label
+R1213 io-control-spec = ID = id-variable
+R1213 io-control-spec = IOMSG = iomsg-variable
+R1213 io-control-spec = IOSTAT = stat-variable
+R1213 io-control-spec = LEADING_ZERO = scalar-default-char-expr
+R1213 io-control-spec = PAD = scalar-default-char-expr
+R1213 io-control-spec = POS = scalar-int-expr
+R1213 io-control-spec = REC = scalar-int-expr
+R1213 io-control-spec = ROUND = scalar-default-char-expr
+R1213 io-control-spec = SIGN = scalar-default-char-expr
+R1213 io-control-spec = SIZE = scalar-int-variable
+R1214 id-variable = scalar-int-variable
+R1215 format = default-char-expr
+R1215 format = label
+R1215 format = *
+R1216 input-item = variable
+R1216 input-item = io-implied-do
+R1217 output-item = expr
+R1217 output-item = io-implied-do
+R1218 io-implied-do = ( io-implied-do-object-list , io-implied-do-control )
+R1219 io-implied-do-object = input-item
+R1219 io-implied-do-object = output-item
+R1220 io-implied-do-control = do-variable = scalar-int-expr , scalar-int-expr [ , scalar-int-expr ]
+R1221 dtv-type-spec = TYPE ( derived-type-spec )
+R1221 dtv-type-spec = CLASS ( derived-type-spec )
+R1222 wait-stmt = WAIT ( wait-spec-list )
+R1223 wait-spec = [ UNIT = ] file-unit-number
+R1223 wait-spec = END = label
+R1223 wait-spec = EOR = label
+R1223 wait-spec = ERR = label
+R1223 wait-spec = ID = scalar-int-expr
+R1223 wait-spec = IOMSG = iomsg-variable
+R1223 wait-spec = IOSTAT = stat-variable
+R1224 backspace-stmt = BACKSPACE file-unit-number
+R1224 backspace-stmt = BACKSPACE ( position-spec-list )
+R1225 endfile-stmt = ENDFILE file-unit-number
+R1225 endfile-stmt = ENDFILE ( position-spec-list )
+R1226 rewind-stmt = REWIND file-unit-number
+R1226 rewind-stmt = REWIND ( position-spec-list )
+R1227 position-spec = [ UNIT = ] file-unit-number
+R1227 position-spec = IOMSG = iomsg-variable
+R1227 position-spec = IOSTAT = stat-variable
+R1227 position-spec = ERR = label
+R1228 flush-stmt = FLUSH file-unit-number
+R1228 flush-stmt = FLUSH ( flush-spec-list )
+R1229 flush-spec = [ UNIT = ] file-unit-number
+R1229 flush-spec = IOSTAT = stat-variable
+R1229 flush-spec = IOMSG = iomsg-variable
+R1229 flush-spec = ERR = label
+R1230 inquire-stmt = INQUIRE ( inquire-spec-list )
+R1230 inquire-stmt = INQUIRE ( IOLENGTH = scalar-int-variable ) output-item-list
+R1231 inquire-spec = [ UNIT = ] file-unit-number
+R1231 inquire-spec = FILE = file-name-expr
+R1231 inquire-spec = ACCESS = scalar-default-char-variable
+R1231 inquire-spec = ACTION = scalar-default-char-variable
+R1231 inquire-spec = ASYNCHRONOUS = scalar-default-char-variable
+R1231 inquire-spec = BLANK = scalar-default-char-variable
+R1231 inquire-spec = DECIMAL = scalar-default-char-variable
+R1231 inquire-spec = DELIM = scalar-default-char-variable
+R1231 inquire-spec = DIRECT = scalar-default-char-variable
+R1231 inquire-spec = ENCODING = scalar-default-char-variable
+R1231 inquire-spec = ERR = label
+R1231 inquire-spec = EXIST = scalar-logical-variable
+R1231 inquire-spec = FORM = scalar-default-char-variable
+R1231 inquire-spec = FORMATTED = scalar-default-char-variable
+R1231 inquire-spec = ID = scalar-int-expr
+R1231 inquire-spec = IOMSG = iomsg-variable
+R1231 inquire-spec = IOSTAT = stat-variable
+R1231 inquire-spec = LEADING_ZERO = scalar-default-char-variable
+R1231 inquire-spec = NAME = scalar-default-char-variable
+R1231 inquire-spec = NAMED = scalar-logical-variable
+R1231 inquire-spec = NEXTREC = scalar-int-variable
+R1231 inquire-spec = NUMBER = scalar-int-variable
+R1231 inquire-spec = OPENED = scalar-logical-variable
+R1231 inquire-spec = PAD = scalar-default-char-variable
+R1231 inquire-spec = PENDING = scalar-logical-variable
+R1231 inquire-spec = POS = scalar-int-variable
+R1231 inquire-spec = POSITION = scalar-default-char-variable
+R1231 inquire-spec = READ = scalar-default-char-variable
+R1231 inquire-spec = READWRITE = scalar-default-char-variable
+R1231 inquire-spec = RECL = scalar-int-variable
+R1231 inquire-spec = ROUND = scalar-default-char-variable
+R1231 inquire-spec = SEQUENTIAL = scalar-default-char-variable
+R1231 inquire-spec = SIGN = scalar-default-char-variable
+R1231 inquire-spec = SIZE = scalar-int-variable
+R1231 inquire-spec = STREAM = scalar-default-char-variable
+R1231 inquire-spec = UNFORMATTED = scalar-default-char-variable
+R1231 inquire-spec = WRITE = scalar-default-char-variable
+R1301 format-stmt = FORMAT format-specification
+R1302 format-specification = ( [ format-items ] )
+R1302 format-specification = ( [ format-items , ] unlimited-format-item )
+R1303 format-items = format-item [ [ , ] format-item ] ...
+R1304 format-item = [ r ] data-edit-desc
+R1304 format-item = control-edit-desc
+R1304 format-item = char-string-edit-desc
+R1304 format-item = [ r ] ( format-items )
+R1305 unlimited-format-item = * ( format-items )
+R1306 r = int-literal-constant
+R1307 data-edit-desc = I w [ . m ]
+R1307 data-edit-desc = B w [ . m ]
+R1307 data-edit-desc = O w [ . m ]
+R1307 data-edit-desc = Zw [ . m ]
+R1307 data-edit-desc = Fw. d
+R1307 data-edit-desc = Ew. d [ Ee ]
+R1307 data-edit-desc = EN w . d [ E e ]
+R1307 data-edit-desc = ES w . d [ E e ]
+R1307 data-edit-desc = EX w . d [ E e ]
+R1307 data-edit-desc = Gw [ . d [ Ee ] ]
+R1307 data-edit-desc = Lw
+R1307 data-edit-desc = A [ w ]
+R1307 data-edit-desc = AT
+R1307 data-edit-desc = Dw. d
+R1307 data-edit-desc = DT [ char-literal-constant ] [ ( v-list ) ]
+R1308 w = int-literal-constant
+R1309 m = int-literal-constant
+R1310 d = int-literal-constant
+R1311 e = int-literal-constant
+R1312 v = signed-int-literal-constant
+R1313 control-edit-desc = blank-interp-edit-desc
+R1313 control-edit-desc = decimal-edit-desc
+R1313 control-edit-desc = leading-zero-edit-desc
+R1313 control-edit-desc = position-edit-desc
+R1313 control-edit-desc = round-edit-desc
+R1313 control-edit-desc = sign-edit-desc
+R1313 control-edit-desc = k P
+R1313 control-edit-desc = :
+R1313 control-edit-desc = [ r ] /
+R1314 k = signed-int-literal-constant
+R1315 position-edit-desc = Tn
+R1315 position-edit-desc = TL n
+R1315 position-edit-desc = TR n
+R1315 position-edit-desc = nX
+R1316 n = int-literal-constant
+R1317 blank-interp-edit-desc = BN
+R1317 blank-interp-edit-desc = BZ
+R1318 decimal-edit-desc = DC
+R1318 decimal-edit-desc = DP
+R1319 leading-zero-edit-desc = LZS
+R1319 leading-zero-edit-desc = LZP
+R1319 leading-zero-edit-desc = LZ
+R1320 round-edit-desc = RU
+R1320 round-edit-desc = RD
+R1320 round-edit-desc = RZ
+R1320 round-edit-desc = RN
+R1320 round-edit-desc = RC
+R1320 round-edit-desc = RP
+R1321 sign-edit-desc = SS
+R1321 sign-edit-desc = SP
+R1321 sign-edit-desc = S
+R1322 char-string-edit-desc = char-literal-constant
+R1323 hex-digit-string = hex-digit [ hex-digit ] ...
+R1401 main-program = [ program-stmt ] ; [ specification-part ] ; [ execution-part ] ; [ internal-subprogram-part ] ; end-program-stmt
+R1402 program-stmt = PROGRAM program-name
+R1403 end-program-stmt = END [ PROGRAM [ program-name ] ]
+R1404 module = module-stmt ; [ specification-part ] ; [ module-subprogram-part ] ; end-module-stmt
+R1405 module-stmt = MODULE module-name
+R1406 end-module-stmt = END [ MODULE [ module-name ] ]
+R1407 module-subprogram-part = contains-stmt ; [ module-subprogram ] ...
+R1408 module-subprogram = function-subprogram
+R1408 module-subprogram = subroutine-subprogram
+R1408 module-subprogram = separate-module-subprogram
+R1409 use-stmt = USE [ [ , module-nature ] :: ] module-name [ , rename-list ]
+R1409 use-stmt = USE [ [ , module-nature ] :: ] module-name , ONLY : [ only-list ]
+R1410 module-nature = INTRINSIC
+R1410 module-nature = NON_INTRINSIC
+R1411 rename = local-name => use-name
+R1411 rename = OPERATOR ( local-defined-operator ) => OPERATOR ( use-defined-operator )
+R1412 only = generic-spec
+R1412 only = only-use-name
+R1412 only = rename
+R1413 only-use-name = use-name
+R1414 local-defined-operator = defined-unary-op
+R1414 local-defined-operator = defined-binary-op
+R1415 use-defined-operator = defined-unary-op
+R1415 use-defined-operator = defined-binary-op
+R1416 submodule = submodule-stmt ; [ specification-part ] ; [ module-subprogram-part ] ; end-submodule-stmt
+R1417 submodule-stmt = SUBMODULE ( parent-identifier ) submodule-name
+R1418 parent-identifier = ancestor-module-name [ : parent-submodule-name ]
+R1419 end-submodule-stmt = END [ SUBMODULE [ submodule-name ] ]
+R1420 block-data = block-data-stmt ; [ specification-part ] ; end-block-data-stmt
+R1421 block-data-stmt = BLOCK DATA [ block-data-name ]
+R1422 end-block-data-stmt = END [ BLOCK DATA [ block-data-name ] ]
+R1501 interface-block = interface-stmt ; [ interface-specification ] ... ; end-interface-stmt
+R1502 interface-specification = interface-body
+R1502 interface-specification = procedure-stmt
+R1503 interface-stmt = INTERFACE [ generic-spec ]
+R1503 interface-stmt = ABSTRACT INTERFACE
+R1504 end-interface-stmt = END INTERFACE [ generic-spec ]
+R1505 interface-body = function-stmt ; [ specification-part ] ; end-function-stmt
+R1505 interface-body = subroutine-stmt ; [ specification-part ] ; end-subroutine-stmt
+R1506 procedure-stmt = [ MODULE ] PROCEDURE [ :: ] specific-procedure-list
+R1507 specific-procedure = procedure-name
+R1508 generic-spec = generic-name
+R1508 generic-spec = OPERATOR ( defined-operator )
+R1508 generic-spec = ASSIGNMENT ( = )
+R1508 generic-spec = defined-io-generic-spec
+R1509 defined-io-generic-spec = READ ( FORMATTED )
+R1509 defined-io-generic-spec = READ ( UNFORMATTED )
+R1509 defined-io-generic-spec = WRITE ( FORMATTED )
+R1509 defined-io-generic-spec = WRITE ( UNFORMATTED )
+R1510 generic-stmt = GENERIC [ , access-spec ] :: generic-spec => specific-procedure-list
+R1511 external-stmt = EXTERNAL [ :: ] external-name-list
+R1512 procedure-declaration-stmt = PROCEDURE ( [ proc-interface ] ) [ [ , proc-attr-spec ] ... :: ] proc-decl-list
+R1513 proc-interface = interface-name
+R1513 proc-interface = declaration-type-spec
+R1514 proc-attr-spec = access-spec
+R1514 proc-attr-spec = proc-language-binding-spec
+R1514 proc-attr-spec = INTENT ( intent-spec )
+R1514 proc-attr-spec = OPTIONAL
+R1514 proc-attr-spec = POINTER
+R1514 proc-attr-spec = PROTECTED
+R1514 proc-attr-spec = SAVE
+R1515 proc-decl = procedure-entity-name [ => proc-pointer-init ]
+R1516 interface-name = name
+R1517 proc-pointer-init = null-init
+R1517 proc-pointer-init = initial-proc-target
+R1518 initial-proc-target = procedure-name
+R1519 intrinsic-stmt = INTRINSIC [ :: ] intrinsic-procedure-name-list
+R1520 function-reference = procedure-designator ( [ actual-arg-spec-list ] )
+R1521 call-stmt = CALL procedure-designator [ ( [ actual-arg-spec-list ] ) ]
+R1522 procedure-designator = procedure-name
+R1522 procedure-designator = proc-component-ref
+R1522 procedure-designator = data-ref % binding-name
+R1523 actual-arg-spec = [ keyword = ] actual-arg
+R1524 actual-arg = expr
+R1524 actual-arg = variable
+R1524 actual-arg = procedure-name
+R1524 actual-arg = proc-component-ref
+R1524 actual-arg = conditional-arg
+R1524 actual-arg = alt-return-spec
+R1525 alt-return-spec = * label
+R1526 conditional-arg = ( scalar-logical-expr ? consequent [ : scalar-logical-expr ? consequent ] ... : consequent )
+R1527 consequent = consequent-arg
+R1527 consequent = .NIL.
+R1528 consequent-arg = expr
+R1528 consequent-arg = variable
+R1529 prefix = prefix-spec [ prefix-spec ] ...
+R1530 prefix-spec = declaration-type-spec
+R1530 prefix-spec = ELEMENTAL
+R1530 prefix-spec = IMPURE
+R1530 prefix-spec = MODULE
+R1530 prefix-spec = NON_RECURSIVE
+R1530 prefix-spec = PURE
+R1530 prefix-spec = RECURSIVE
+R1530 prefix-spec = SIMPLE
+R1531 proc-language-binding-spec = language-binding-spec
+R1532 function-subprogram = function-stmt ; [ specification-part ] ; [ execution-part ] ; [ internal-subprogram-part ] ; end-function-stmt
+R1533 function-stmt = [ prefix ] FUNCTION function-name ( [ dummy-arg-name-list ] ) [ suffix ]
+R1534 dummy-arg-name = name
+R1535 suffix = proc-language-binding-spec [ RESULT ( result-name ) ]
+R1535 suffix = RESULT ( result-name ) [ proc-language-binding-spec ]
+R1536 end-function-stmt = END [ FUNCTION [ function-name ] ]
+R1537 subroutine-subprogram = subroutine-stmt ; [ specification-part ] ; [ execution-part ] ; [ internal-subprogram-part ] ; end-subroutine-stmt
+R1538 subroutine-stmt = [ prefix ] SUBROUTINE subroutine-name [ ( [ dummy-arg-list ] ) [ proc-language-binding-spec ] ]
+R1539 dummy-arg = dummy-arg-name
+R1539 dummy-arg = *
+R1540 end-subroutine-stmt = END [ SUBROUTINE [ subroutine-name ] ]
+R1541 separate-module-subprogram = mp-subprogram-stmt ; [ specification-part ] ; [ execution-part ] ; [ internal-subprogram-part ] ; end-mp-subprogram-stmt
+R1542 mp-subprogram-stmt = MODULE PROCEDURE procedure-name
+R1543 end-mp-subprogram-stmt = END [ PROCEDURE [ procedure-name ] ]
+R1544 entry-stmt = ENTRY entry-name [ ( [ dummy-arg-list ] ) [ suffix ] ]
+R1545 return-stmt = RETURN [ scalar-int-expr ]
+R1546 contains-stmt = CONTAINS
+R1547 stmt-function-stmt = function-name ( [ dummy-arg-name-list ] ) = scalar-expr
