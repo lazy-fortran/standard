@@ -116,6 +116,7 @@ make test
 standard/
 ├── docs/               # Specifications and documentation
 ├── grammars/src/       # ANTLR4 grammar files (.g4)
+├── syntax/             # Syntax rules of Fortran 2023 as a table, the source of the parser of FortFront
 ├── tests/              # Test suites by standard
 ├── tools/              # Semantic validators
 └── validation/         # Reference corpora, standards PDFs, and validation tooling
