@@ -227,7 +227,7 @@ itself_type_spec      := TYPE '(' ITSELF ')'
 proc_generic_header   := FUNCTION name '{' trait_name '::' type_name '}'
 ```
 
-This summary is intentionally grammar-adjacent and not yet a normative ANTLR
+This summary is not yet a normative
 production.
 
 ---

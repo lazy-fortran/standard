@@ -1,2 +1,0 @@
-BIT_SIZE
-

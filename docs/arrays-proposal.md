@@ -476,17 +476,14 @@ diagnostic suggests `broadcast(..., over=...)`:
 
 Per the roadmap's proposal-to-implementation rule, array proposals need a
 small reference evaluator or a standard-Fortran desugared twin plus invalid
-neighbors. This proposal ships both:
+neighbors. This proposal has both:
 
 - **Desugared twin**: the standard-Fortran lowering in [Section 2.1](#21-desugared-twin-standard-fortran)
   and the fused-loop lowering in [Section 4.4](#44-fused-lowering).
-- **Reference evaluator**: `tools/array_contracts_checker.py` implements the
-  shape/rank contract, named-axis, and broadcasting semantics. It is run by
-  `tests/test_array_contracts_checker.py` and exits 0 when all checks pass.
-- **Invalid neighbors**: `tests/LFortran/fixtures/arrays_invalid_implicit_broadcast.f90`
-  (grammar-valid, semantically rejected) and the negative cases in the
-  evaluator (rank mismatch, named-axis mismatch, no implicit broadcast, bad
-  broadcast axis, dynamic extent mismatch).
+- **Reference evaluator** and invalid programs: `tools/array_contracts_checker.py` and
+  `tests/LFortran/fixtures/` in the tag
+  [`antlr-grammars`](https://github.com/lazy-fortran/standard/tree/antlr-grammars), with rank mismatch, named-axis
+  mismatch, no implicit broadcast, bad broadcast axis and dynamic extent mismatch.
 
 ---
 

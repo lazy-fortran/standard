@@ -22,8 +22,8 @@ Small  ⊂  Core  ⊂  Fortran 2008  →  Fortran 2018  →  Fortran 2023       
 `⊂` means that every valid program of the left language is a valid program of the right one with the
 same meaning. `→` is the next standard. It keeps nearly all of its predecessor: Fortran 2018 deletes the arithmetic `if`
 and the `do` loop without `end do` or `continue`. Small and Core use nothing deleted or obsolescent, so their programs are valid
-in Fortran 2008, 2018 and 2023. The older standards follow each other as described in the
-[grammar inheritance](../README.md#grammar-inheritance).
+in Fortran 2008, 2018 and 2023. The older languages follow each other in the same way
+from FORTRAN of 1956 on.
 
 ## Definitions
 
@@ -34,8 +34,8 @@ in Fortran 2008, 2018 and 2023. The older standards follow each other as describ
 | A2 | assembly for x86-64 | A1 | [assembly.md](assembly.md#a2) | A2 | F0, hardware code, output of F0 and F1 |
 | Small | subset of Fortran | Fortran 2008 to 2023 | [small.md](small.md) | F0, any Fortran compiler | F1 |
 | Core | subset of Fortran | Small, Fortran 2008 to 2023 | [core.md](core.md) | F1, ffc, any Fortran compiler | kernel of FortOS, new ffc and FortFront |
-| Fortran 1957 to 2023 | standard | predecessor | ISO, ANSI and IBM documents, [grammars](../grammars/src) | ffc, by [stages](https://github.com/lazy-fortran/ffc/blob/main/PLAN.md) | programs |
-| Fortran 2028 | working draft | Fortran 2023 | J3/26-007, [grammar](../grammars/src) | templates by [fortplate](https://github.com/lazy-fortran/fortplate) | generic libraries |
+| Fortran 1956 to 2023 | standard | predecessor | ISO, ANSI and IBM documents, [syntax](../src/fortran_languages.f90) | ffc, by [stages](https://github.com/lazy-fortran/ffc/blob/main/PLAN.md) | programs |
+| Fortran 2028 | working draft | Fortran 2023 | J3/26-007r1, [syntax](../src/fortran_languages.f90) | templates by [fortplate](https://github.com/lazy-fortran/fortplate) | generic libraries |
 | LFortran Standard | stricter dialect | Fortran 2028 | [lfortran-standard.md](lfortran-standard.md) | FortFront, ffc | programs |
 | LFortran Infer | dialect | LFortran Standard | [lfortran-infer.md](lfortran-infer.md) | FortFront, ffc | scripts, notebooks |
 
@@ -48,8 +48,8 @@ An extension adds to one language of the table and is not a language of its own.
 
 | Extension | Added to | State | Defined in |
 |---|---|---|---|
-| traits, `{T}` generics of procedures | LFortran Standard | grammar complete | [traits-proposal.md](traits-proposal.md) |
-| contracts for shape and rank, explicit broadcasting | LFortran Standard | grammar and reference checker | [arrays-proposal.md](arrays-proposal.md) |
+| traits, `{T}` generics of procedures | LFortran Standard | proposal | [traits-proposal.md](traits-proposal.md) |
+| contracts for shape and rank, explicit broadcasting | LFortran Standard | proposal | [arrays-proposal.md](arrays-proposal.md) |
 | Synthesis: symbolic derivation, contracts, proof obligations | LFortran Infer | proposal | [lfortran-synthesis.md](lfortran-synthesis.md) |
 | interface signatures of modules | all with modules | proposal, no syntax | [module-interface-signatures.md](module-interface-signatures.md) |
 
