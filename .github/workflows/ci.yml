@@ -1,45 +1,18 @@
-# One fast check on a GitHub-hosted runner. The merge gate is local. Pushes to
-# main run it too, because caches saved there are the ones pull requests and
-# merge groups can restore.
 name: CI
 
 on:
-  pull_request:
-    branches: [ main ]
-  merge_group:
-    types: [checks_requested]
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  # The job name is the check context the main ruleset requires.
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - uses: ./.github/actions/test-setup
-
-      - name: Build grammars
-        run: |
-          make all ANTLR4="java -jar $ANTLR_JAR"
-
-      # The fixture sweep, the slow F2008 intrinsic tests and the LFortran
-      # dialect suites run only locally.
-      - name: Run tests
-        run: |
-          python -m pytest tests -q -n "$(nproc)" \
-            --ignore=tests/test_fixture_parsing.py \
-            --ignore=tests/Fortran2008/test_basic_f2008_features.py \
-            --ignore=tests/LFortran \
-            --ignore=tests/LFortranInfer
-
-concurrency:
-  group: ci-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      - uses: actions/checkout@v4
+      - uses: fortran-lang/setup-fpm@v7
+      - run: fpm test

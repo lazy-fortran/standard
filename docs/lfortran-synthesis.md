@@ -26,10 +26,6 @@ simplification, and code generation are performed by the separate `fortsym`
 engine; this document specifies *what* must hold, not *how* those engines are
 implemented.
 
-Repository status source of truth:
-- [README: Implementation Status](../README.md#implementation-status)
-- [Implementation Notes: Grammar Status](implementation-notes.md#grammar-status)
-
 ### Feature Staging
 
 Synthesis is staged so each phase can land independently:
@@ -768,18 +764,7 @@ The handwritten [oscillator twin](synthesis/oscillator-twin.f90) fixes the
 generated interface and the representative numerical behavior of the harmonic
 model with `k = 1`, whose kernel `rhs(q, p, m)` returns `[p/m, -q]`. It is
 ordinary Fortran and an independent oracle for a future generator; it is not
-evidence that a Synthesis frontend or a proof backend already exists. The draft
-artifact checks run with the current installed `fo`:
-
-```sh
-uv run --with jsonschema python docs/synthesis/verify_contract.py
-```
-
-The checker validates the manifest and source-map schemas with an independent
-JSON Schema implementation and builds the twin through `fo` in an isolated
-`/var/tmp` fixture, checking three numerical points and the refusal of zero,
-negative, NaN and infinite input. It does not parse Synthesis and does not
-prove the mathematical claims.
+evidence that a Synthesis frontend or a proof backend already exists.
 
 ### Conformance fixtures
 

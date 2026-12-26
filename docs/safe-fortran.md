@@ -20,7 +20,7 @@ A program is safe if each of these holds for every execution.
 | an error status is read | failure passes unnoticed |
 
 The Fortran standard already demands most of them of the programmer. Safe Fortran makes them checkable. The
-[analysis](https://github.com/lazy-fortran/fortfront/blob/main/docs/architecture/SAFETY_ANALYSIS.md) describes the method, the message codes
+[analysis](https://github.com/lazy-fortran/fortfront/blob/old-compiler/docs/architecture/SAFETY_ANALYSIS.md) describes the method, the message codes
 and the comparison with Rust and Go.
 
 ## Levels
