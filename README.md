@@ -21,7 +21,7 @@ with these specifications instead of inventing separate dialect rules.
 [`src/fortran_languages.f90`](src/fortran_languages.f90) makes the languages from them with [fortgram](https://github.com/lazy-fortran/fortgram):
 
 ```fortran
-g = fortran(2018)                                   ! an edition: 1990, 1995, 2003, 2008, 2018, 2023, 2028 (draft)
+g = fortran(2018)                                   ! an edition: 1956, 1958, 1966, 1977, 1990, 1995, 2003, 2008, 2018, 2023, 2028 (draft)
 g = fortran(2008) - (OLD_FORMS//COARRAYS//POINTERS) .only. ['attr-spec = ALLOCATABLE']
 ```
 
