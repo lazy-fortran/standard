@@ -9,7 +9,7 @@ auto-executables = true
 auto-tests = true
 
 [dependencies]
-fortgram = { git = "https://github.com/lazy-fortran/fortgram", rev = "d66df16a683a4dfb77751c6570c496d40d59fd91" }
+fortgram = { git = "https://github.com/lazy-fortran/fortgram", rev = "06993ebb0eb5552a5e8e62ef97556ac7c5239ba6" }
 
 [fortran]
 implicit-typing = false
