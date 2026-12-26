@@ -1,6 +1,9 @@
 # Traits Proposal for LFortran
 
-**Status:** Draft proposal  
+**Status:** Draft proposal. The current syntax is developed in
+[Traits-for-Fortran](https://github.com/difference-scheme/Traits-for-Fortran) and in a
+[prototype of LFortran](https://github.com/lfortran/lfortran/pull/14331), which mark the object of a method with an explicit
+`pass`. This page follows once it is settled. Traits are not part of the Fortran 2028 draft.  
 **Base:** Fortran 2028 working draft + LFortran extensions  
 **Scope:** Design-level specification (syntax and intended behavior)
 
