@@ -15,11 +15,11 @@ then holds the address of a table with five addresses of 8 bytes:
 | 0 | read byte | | byte, or -1 at the end |
 | 8 | write byte | byte | unchanged |
 | 10 | write error byte | byte | unchanged |
-| 18 | memory | number of bytes | address of zeroed memory |
+| 18 | memory | number of bytes | address of zeroed memory, which may also hold code |
 | 20 | stop | status | does not return |
 
 The operations keep `t1` to `t7` and the stack pointer. Of the other x86-64 registers they keep `rbx` and `rbp`. A program that returns stops with status 0. The code is read-only.
-The same program runs under Linux, where a starter supplies the table, and without an operating system.
+The same program runs under Linux, where a starter supplies the table, and without an operating system, where the start code does.
 
 ## Seed format
 
