@@ -6,7 +6,7 @@ This repository contains:
 1. **ANTLR4 grammars** for all Fortran standards from 1957 to 2028 (working draft)
 2. **LFortran extensions**: F2028 generics base, inline instantiation, and infer mode
 3. **Specifications** for LFortran Standard and LFortran Infer mode
-4. **Bootstrap languages** of [FortOS](https://github.com/lazy-fortran/fortos): A1 and A2 (bytes and assembly), Small and Core (subsets of Fortran 2008)
+4. **Bootstrap languages** of [FortOS](https://github.com/lazy-fortran/fortos): A1 and A2 (bytes and assembly), Small and Core (subsets valid in Fortran 2008 to 2023)
 
 [docs/languages.md](docs/languages.md) shows all of them and what each builds on.
 
@@ -99,7 +99,7 @@ make test
 |----------|-------------|
 | [Languages](docs/languages.md) | All languages and extensions, and what each builds on |
 | [Seed format, A1, A2](docs/assembly.md) | Bytes and assembly of the FortOS chain |
-| [Small](docs/small.md), [Core](docs/core.md) | Subsets of Fortran 2008 for bootstrapping |
+| [Small](docs/small.md), [Core](docs/core.md) | Subsets for bootstrapping, valid in Fortran 2008, 2018 and 2023 |
 | [LFortran Standard](docs/lfortran-standard.md) | Stricter Fortran dialect specification (F2028 base) |
 | [LFortran Infer](docs/lfortran-infer.md) | Type inference and infer mode specification |
 | [LFortran Synthesis](docs/lfortran-synthesis.md) | Synthesis: symbolic derivation, contracts, proof obligations, verified generation (proposal) |

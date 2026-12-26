@@ -1,6 +1,6 @@
 # Small
 
-Subset of Fortran 2008 in which F1, the second compiler of [FortOS](https://github.com/lazy-fortran/fortos), is written and which F0
+Subset of Fortran 2023, without anything newer than Fortran 2008, in which F1, the second compiler of [FortOS](https://github.com/lazy-fortran/fortos), is written and which F0
 translates. Small is chosen so that its translator can be written in assembly. Everything here has its
 standard meaning. What is not listed is rejected.
 
