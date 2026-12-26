@@ -3,16 +3,37 @@
 > **Note**: This project is experimental and subject to major changes.
 
 This repository contains:
-1. **ANTLR4 grammars** for all Fortran standards from 1957 to 2028 (working draft)
-2. **LFortran extensions**: F2028 generics base, inline instantiation, and infer mode
-3. **Specifications** for LFortran Standard and LFortran Infer mode
-4. **Bootstrap languages** of [FortOS](https://github.com/lazy-fortran/fortos): A1 and A2 (bytes and assembly), Small and Core (subsets valid in Fortran 2008 to 2023)
+1. **Syntax rules of Fortran 90 to 2028 as standard Fortran**, made from the free drafts, see [below](#syntax-rules)
+2. **ANTLR4 grammars** for all Fortran standards from 1957 to 2028 (working draft). The rules above replace them step by step
+3. **LFortran extensions**: F2028 generics base, inline instantiation, and infer mode
+4. **Specifications** for LFortran Standard and LFortran Infer mode
+5. **Bootstrap languages** of [FortOS](https://github.com/lazy-fortran/fortos): A1 and A2 (bytes and assembly), Small and Core (subsets valid in Fortran 2008 to 2023)
 
 [docs/languages.md](docs/languages.md) shows all of them and what each builds on.
 
 It is the Lazy Fortran ecosystem source of truth for intended language behavior.
 Implementation work in `fortfront`, `ffc`, `fortrun`, and `fortnb` should align
 with these specifications instead of inventing separate dialect rules.
+
+## Syntax rules
+
+[`src/fortran_rules.f90`](src/fortran_rules.f90) has every way to read a syntax rule, with the first and the last edition that contains it.
+[`src/fortran_languages.f90`](src/fortran_languages.f90) makes the languages from them with [fortgram](https://github.com/lazy-fortran/fortgram):
+
+```fortran
+g = fortran(2018)                                   ! an edition: 1990, 1995, 2003, 2008, 2018, 2023, 2028 (draft)
+g = fortran(2008) - (OLD_FORMS//COARRAYS//POINTERS) .only. ['attr-spec = ALLOCATABLE']
+```
+
+```sh
+fpm run show_language -- 2018                       # all rules, also: core, lfortran
+fpm run show_language -- 2018 2023                  # what Fortran 2023 adds and takes away
+fpm test                                            # deleted and new features, missing and unused rules
+drafts/download.sh FOLDER                           # the drafts are not part of this repository
+tools/make_rules.sh FOLDER                          # the rules from the texts of the drafts
+```
+
+[FortFront](https://github.com/lazy-fortran/fortfront) makes the table of its parser from these languages.
 
 ## Standards Hierarchy
 
