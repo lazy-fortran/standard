@@ -3,7 +3,7 @@
 !>     show_language 2018            show_language 2018 2023            show_language 2023 lfortran
 program show_language
     use fortgram, only: grammar, check, changes
-    use fortran_languages, only: fortran, core, gnu, lfortran_infer, GIVEN
+    use fortran_languages, only: fortran, gnu, lfortran_infer, GIVEN
     implicit none
     type(grammar) :: g
     character(len=20) :: name, other
@@ -11,7 +11,7 @@ program show_language
 
     call get_command_argument(1, name)
     call get_command_argument(2, other)
-    if (name == '') error stop 'usage: show_language 1956 | 1958 | 1966 | 1977 | 1990 ... 2028 | core | gnu | lfortran [another one]'
+    if (name == '') error stop 'usage: show_language 1956 | 1958 | 1966 | 1977 | 1990 ... 2028 | gnu | lfortran [another one]'
     g = language(name)
     if (other /= '') then
         print '(a)', changes(g, language(other))
@@ -29,8 +29,6 @@ contains
         type(grammar) :: g
         integer :: year
         select case (name)
-        case ('core')
-            g = core()
         case ('gnu')
             g = gnu()
         case ('lfortran')

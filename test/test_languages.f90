@@ -1,7 +1,7 @@
 !> The rules of the editions against what the introductions of the standards say about deleted and new features.
 program test_languages
     use fortgram, only: grammar, check
-    use fortran_languages, only: fortran, core, gnu, lfortran_infer, GIVEN
+    use fortran_languages, only: fortran, gnu, lfortran_infer, GIVEN
     implicit none
     character(len=1), parameter :: NL = new_line('a')
     integer, parameter :: YEARS(11) = [1956, 1958, 1966, 1977, 1990, 1995, 2003, 2008, 2018, 2023, 2028]
@@ -62,7 +62,6 @@ program test_languages
     call expect_check('2023', check(fortran(2023), GIVEN), unused('numeric-expr dtv-type-spec hex-digit-string'))
     call expect_check('2028', check(fortran(2028), GIVEN), &
         unused('numeric-expr dtv-type-spec hex-digit-string inline-instantiation'))
-    call expect_check('core', check(core(), GIVEN), unused('char-constant dtv-type-spec hex-digit-string'))
     call expect_check('gnu', check(gnu(), GIVEN), unused('dtv-type-spec hex-digit-string'))
     call expect_check('lfortran', check(lfortran_infer(), GIVEN), unused('numeric-expr dtv-type-spec hex-digit-string'))
 
