@@ -18,17 +18,27 @@ The rules are in [`fortran_languages.f90`](../src/fortran_languages.f90), proced
 
 ## Intrinsic procedures
 
+The table in [`gnu_intrinsics.f90`](../src/gnu_intrinsics.f90) has the arguments and the result of each procedure. The test
+`test_gnu_intrinsics` compares it with gfortran.
+
 | Name | Standard form |
 |---|---|
-| `dcmplx`, `dconjg`, `dfloat`, `dreal`, `dimag` | `cmplx`, `conjg`, `real`, `real`, `aimag` with `real64` |
+| `dcmplx`, `complex`, `dconjg`, `dfloat`, `dreal`, `dimag` | `cmplx`, `cmplx`, `conjg`, `real`, `real`, `aimag` |
 | `imag`, `imagpart`, `realpart` | `aimag`, `aimag`, `real` |
 | `isnan` | `ieee_is_nan` |
-| `sizeof` | `c_sizeof` |
+| `cotan`, `cotand` | `1/tan`, `1/tand` |
+| `sizeof`, `loc` | `c_sizeof`, `c_loc` |
 | `and`, `or`, `xor`, `lshift`, `rshift` | `iand`, `ior`, `ieor`, `shiftl`, `shifta` |
-| `etime`, `second`, `fdate`, `time` | `cpu_time`, `date_and_time`, `system_clock` |
+| `etime`, `dtime`, `second`, `mclock`, `mclock8` | `cpu_time` |
+| `time`, `time8`, `secnds`, `fdate`, `ctime`, `idate`, `itime`, `gmtime`, `ltime` | `date_and_time`, `system_clock` |
 | `iargc`, `getarg`, `getenv`, `system` | `command_argument_count`, `get_command_argument`, `get_environment_variable`, `execute_command_line` |
 | `exit`, `abort`, `flush` | `stop`, `error stop`, the statement `flush` |
-| `getcwd`, `chdir`, `getpid`, `hostnm`, `sleep`, `rename`, `unlink` | none |
+| `rand`, `irand`, `ran`, `srand` | `random_number`, `random_seed` |
+| `fgetc`, `fputc`, `fget`, `fput`, `fseek`, `ftell` | `access='stream'` with `pos=` |
+| `malloc`, `free` | `allocate`, `deallocate` |
+| `access`, `chdir`, `chmod`, `getcwd`, `link`, `symlnk`, `rename`, `unlink`, `umask`, `stat`, `lstat`, `fstat` | none |
+| `fnum`, `isatty`, `ttynam`, `getpid`, `getuid`, `getgid`, `getlog`, `hostnm`, `kill`, `sleep` | none |
+| `ierrno`, `gerror`, `perror`, `backtrace` | none |
 
 ## Rules that are relaxed
 
