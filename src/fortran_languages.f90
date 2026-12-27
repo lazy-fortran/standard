@@ -225,7 +225,7 @@ contains
             'end-program-stmt end-function-stmt end-subroutine-stmt'))
     end function fortran_i
 
-    !> Core, in which our compilers are written (docs/core.md).
+    !> The subset that FortFront checks as language(core). It goes when FortFront no longer uses it.
     function core() result(g)
         type(grammar) :: g
         g = fortran(2008) - (OLD_FORMS//ATTRIBUTES//COARRAYS//POINTERS//OBJECTS//ARRAY_STATEMENTS//OTHER_BLOCKS// &

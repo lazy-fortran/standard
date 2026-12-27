@@ -25,11 +25,10 @@ g = fortran(2023) + dialect('lfortran', ['program-unit = script', ...])
 | `fortran(1966)`, `fortran(1977)` | the two ANSI standards |
 | `fortran(1990)` to `fortran(2023)` | last free draft of each ISO standard, read by a program |
 | `fortran(2028)` | current draft, read by a program |
-| `core()` | [Core](docs/core.md) |
 | `lfortran_infer()` | [LFortran Infer](docs/lfortran-infer.md): scripts and `:=` |
 
 ```sh
-fpm run show_language -- 2018                       # all rules, also: core, lfortran
+fpm run show_language -- 2018                       # all rules, also: gnu, lfortran
 fpm run show_language -- 2018 2023                  # what Fortran 2023 adds and takes away
 fpm test                                            # deleted and new features, missing and unused rules
 drafts/download.sh FOLDER                           # the texts are not part of this repository
@@ -45,8 +44,7 @@ of the standards are not in them.
 
 | Document | Content |
 |---|---|
-| [Seed format, A1, A2](docs/assembly.md) | bytes and assembly of the FortOS chain |
-| [Small](docs/small.md), [Core](docs/core.md) | subsets for bootstrapping, valid in Fortran 2008, 2018 and 2023 |
+| [gnu](docs/gnu.md) | Fortran 2023 with common extensions |
 | [Safe Fortran](docs/safe-fortran.md) | rules against memory errors and data races, levels, contracts |
 | [LFortran Standard](docs/lfortran-standard.md), [Infer](docs/lfortran-infer.md) | stricter dialect, inferred types |
 | [LFortran Design](docs/lfortran-design.md), [Rationale](docs/design-rationale.md) | overview and reasons |
