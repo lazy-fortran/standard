@@ -36,7 +36,7 @@ A1, A2, F0 and F1 each name a compiler and exactly the language that it accepts.
 
 C1, G1 and the first compilers of other languages follow the same rule in their [repositories](https://github.com/lazy-fortran/fortseed#languages).
 
-**[Safe Fortran](safe-fortran.md)** is no further language but a property: a program in any of these is safe if `fo lint --strict` finds no unproven place in it.
+**[Safe Fortran](safe-fortran.md)** is no further language but a property of a program: every memory error and data race is excluded. `fo lint --strict` checks it, not yet completely.
 
 ## Extensions
 
