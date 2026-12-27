@@ -19,9 +19,8 @@ A program is safe if each of these holds for every execution.
 | integer arithmetic stays in its range | wrong size or index |
 | an error status is read | failure passes unnoticed |
 
-The Fortran standard already demands most of them of the programmer. Safe Fortran makes them checkable. The
-[analysis](https://github.com/lazy-fortran/fortfront/blob/old-compiler/docs/architecture/SAFETY_ANALYSIS.md) describes the method, the message codes
-and the comparison with Rust and Go.
+The Fortran standard already demands most of them of the programmer. Safe Fortran makes them checkable.
+[fortcheck](https://github.com/lazy-fortran/fortcheck) checks them.
 
 ## Levels
 
@@ -42,8 +41,9 @@ At the levels *standard* and *checked*, the run-time checks of the compiler, suc
 !$fo unsafe(pointer): the list is owned by this module and freed in close_list
 ```
 
-The kinds are `pointer`, `global` for module variables that several procedures change, `omp` for parallel regions, and `ffi` for
-everything outside of Fortran. The reason is mandatory. `fo lint --unsafe-inventory` counts the places.
+The marker holds for its file, and the reason is mandatory. The kinds are `pointer`, `omp` for parallel regions, and `ffi` for everything
+outside of Fortran. `fo lint --strict` reports each such place in a file without the marker. Variables of a module need none: the analysis takes
+their values as unknown behind every call.
 
 **C and assembly are always unsafe.** There is no safe subset of C here. Calls to C stand in modules named `*_ffi` with the marker `ffi`,
 and one wrapper module gives the rest of the program a Fortran interface whose contract states what the foreign code expects.
@@ -64,8 +64,8 @@ subroutine solve(m, lda, a, info)
 | `!$fo assume(expression)` | assumed without proof. `fo lint --guard` reports every new one |
 | `!$fo must_use(argument)` | the caller has to read this status |
 
-Expressions use integers, `size`, `min`, `max`, comparisons and logical operators. The analysis decides simple ones, the solver z3 the others.
-A contract that neither decides is reported and never counted as proven.
+Expressions use integers, `size`, `min`, `max`, comparisons and logical operators. The analysis decides sums with constant factors.
+A contract that it cannot decide is reported at the level *strict* and never counted as proven.
 
 A proven contract holds for all inputs and replaces the tests of the same statement: refused arguments, sizes, index ranges,
 states. Tests remain for everything a contract does not state:
@@ -85,8 +85,9 @@ the same where they overlap.
 
 | Part | State |
 |---|---|
-| analysis, contracts, markers, level *checked* | in use |
-| level *strict* | first version, incomplete. An index, substring or product about which the analysis knows nothing is not reported yet ([issue](https://github.com/lazy-fortran/fortfront/issues/3175)), so passing is no proof. Many possible findings in larger programs are false alarms |
-| the same analysis on the new front end, every place either proven or reported | planned in [fortcheck](https://github.com/lazy-fortran/fortcheck/blob/main/PLAN.md) |
+| level *checked*: values, memory, indices, integer range, aliasing, ignored status, contracts | in use. Reported is what is wrong each time |
+| data races of OpenMP | in use for writes by all threads. Open: a write and a read, `do concurrent`, accelerators |
+| lifetime of pointers | in use for whole variables inside one procedure |
+| level *strict* | first version. Not reported yet: elements of an array without a value, integer overflow and pointers whose memory is perhaps gone. So passing is no proof |
 | run-time check by ffc where a proof is missing | planned |
 | proof that the analysis itself is right | none |
