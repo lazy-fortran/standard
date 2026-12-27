@@ -64,6 +64,7 @@ as 32 bits with sign: `fffffff8` is -8. `a`, `b` are registers, `n` numbers.
 | `jump name` | |
 | `jump_equal a b name`, `jump_not_equal`, `jump_less`, `jump_less_equal` | jump if a == b, a /= b, a < b, a <= b with sign |
 | `jump_is a n name`, `jump_is_not a n name` | jump if a == n, a /= n |
+| `jump_outside a b name`, `jump_outside_number a n name` | jump unless 0 <= a < b, or 0 <= a < n. b and n are not negative. The name stands before instructions that end the program |
 | `call name`, `call_address a`, `return` | |
 | `jump_address a` | on RISC-V to the next multiple of 4, so an address behind a text is allowed |
 | `push a`, `pop a` | 8 bytes on the stack, which grows downwards |

@@ -2,7 +2,10 @@
 
 Safe Fortran is standard Fortran in which every memory error and data race is excluded: by proof, by a check while the
 program runs, or by a marked place that a person has judged. It is a subset, not a dialect. Every program in it is an
-ordinary Fortran program with the same meaning, and any compiler builds it. Contracts and markers are comments.
+ordinary Fortran program with the same meaning, and any compiler builds it.
+
+Contracts and markers are comments with a fixed form, as the directives of OpenMP are. Safe Fortran is therefore standard Fortran plus
+extensions that a compiler may ignore. They may later become statements of a language. The languages defined here stay as they are.
 
 ## Rules
 
@@ -30,6 +33,8 @@ The Fortran standard already demands most of them of the programmer. Safe Fortra
 | checked | no certain violation | `fo lint`, the default | libraries and applications |
 | strict | every rule proven for every site, otherwise the site is marked | `fo lint --strict`, [not complete yet](#state) | code others rely on: compilers and kernel in [Core](core.md), later the base libraries |
 
+F1 enforces memory safety of [Core](core.md#memory-safety) itself, without `fo lint`.
+
 Strict code has no `goto`, `entry` or alternate return, because the analysis cannot follow them. [Core](core.md) is the
 natural language for this level: it has neither pointers nor calls to C and frees its memory by rule.
 
@@ -45,7 +50,7 @@ The marker holds for its file, and the reason is mandatory. The kinds are `point
 outside of Fortran. `fo lint --strict` reports each such place in a file without the marker. Variables of a module need none: the analysis takes
 their values as unknown behind every call.
 
-**C and assembly are always unsafe.** There is no safe subset of C here. Calls to C stand in modules named `*_ffi` with the marker `ffi`,
+**C and assembly are always unsafe.** There is no safe subset of C here. Calls to C and assembly stand in modules named `*_ffi` with the marker `ffi`,
 and one wrapper module gives the rest of the program a Fortran interface whose contract states what the foreign code expects.
 
 ## Contracts

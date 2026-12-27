@@ -17,13 +17,42 @@ Everything here has its standard meaning. What is not listed is rejected.
 | control | `if`, `select case`, `do` with a constant step, `do while`, `do` without end, named loops, `exit`, `cycle`, `return`, `stop N` |
 | `select case` | integers and texts, lists of values. Ranges for integers and single characters. A single character is compared with values of length 1 or 0 |
 | procedures | subroutines, functions with `result` of type `integer`, `int64` or `logical`, `recursive`. Every dummy argument has an `intent` |
-| external procedures | `external :: name` with integer arguments, or an interface block |
+| external procedures | `external ::` for `get_byte`, `put_byte` and `put_error_byte`. Every other one through an interface block or `external` in a module whose name ends in `_ffi` |
 | memory | `allocate`, `deallocate`, `allocated`, `move_alloc`, `size` |
 | intrinsic functions | `iand`, `ior`, `ieor`, `ishft`, `mod`, `min`, `max`, `abs`, `int`, `ichar`, `achar`, `index`, `len`, `len_trim` |
 | input and output | external procedures `get_byte`, `put_byte`, `put_error_byte` |
 
 The form of the text is that of [Small](small.md): lower case, one statement per line, `end subroutine NAME`. The words of
 statements, such as `if` or `stop`, are not names of variables.
+
+## Memory safety
+
+F1 accepts no program in which Fortran code reads or changes memory that does not belong to the named variable. What it cannot decide
+while translating, the program checks while it runs.
+
+| Error | Excluded by |
+|---|---|
+| index outside an array, substring outside a text | check while the program runs: one comparison without sign and a jump. A failure prints module and line and stops with status 2 |
+| use of an array that is not allocated | the same check, because such an array has size 0 |
+| two allocations, `deallocate` without one, size whose bytes exceed 64 bits | check in `allocate` and `deallocate` |
+| use of freed memory | rejected: a call that passes a part of an allocatable array to a procedure that may free this array, directly or through others. A component `c` counts as the same array in every `x%c`. A function frees nothing that others see |
+| stack too small | rejected: more than 1,000,000 bytes of local variables in a procedure. Below the stack of a process of FortOS lie 2 MB without memory |
+| pointers, addresses, C | not in Core |
+
+F1 writes no check for a constant index in an array of constant size, and none for the variable of a loop with step 1 or -1 in these cases:
+
+```fortran
+do i = 1, 100                  ! constant bounds inside the constant size of the array
+do i = 1, size(a)              ! a(i), if a is a dummy argument a(:)
+do i = 1, len(text)            ! text(i:i), if text is a dummy argument
+```
+
+The variable has to be local to the procedure. For this reason, a statement that changes the variable of an active loop is rejected.
+
+Not excluded are wrong numbers: from arithmetic beyond the range, from a variable without a value or from a wrong formula. Such a number
+cannot damage memory, because it is checked when it becomes an index or a size.
+
+Trusted without proof are F1 itself, its runtime and the procedures in assembly. The modules `*_ffi` list the last ones.
 
 ## Rules that keep F1 simple
 
@@ -33,8 +62,7 @@ statements, such as `if` or `stop`, are not names of variables.
    allocatable argument. Nothing is then freed without a visible statement.
 3. Functions have no side effects. The order of evaluation then does not matter, and `.and.`
    needs no shortcut. A condition that protects an index is a separate `if`.
-4. No arithmetic beyond the range of its type and no index outside its array. F1 does not check it, gfortran does with
-   `-fsanitize=signed-integer-overflow -fcheck=bounds`.
+4. No arithmetic beyond the range of its type. F1 does not check it, gfortran does with `-fsanitize=signed-integer-overflow`.
 5. A module is used only after its text. The files are joined in the order of a list.
 6. An `integer(int64)` value becomes a default integer only by `int`.
 
