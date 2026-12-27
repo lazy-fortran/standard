@@ -16,6 +16,7 @@ A program is safe if each of these holds for every execution.
 | a variable has a value before it is read | result depends on old memory |
 | an allocatable array is allocated when used and not allocated twice | crash |
 | an index is inside its array, a substring inside its text | other data is changed |
+| what is given for an argument is at least as long and as large as the dummy argument | the procedure writes behind it, other data is changed |
 | a variable changed through one dummy argument is not used through another or as a module variable during the call | result depends on the compiler |
 | a pointer has a living target, which is freed once | crash, changed data |
 | parallel iterations do not write the same element | result depends on chance |
@@ -24,6 +25,17 @@ A program is safe if each of these holds for every execution.
 
 The Fortran standard already demands most of them of the programmer. Safe Fortran makes them checkable.
 [fortcheck](https://github.com/lazy-fortran/fortcheck) checks them.
+
+### Size of arguments
+
+```fortran
+subroutine set_config(message)
+  character(len=1024), intent(out) :: message    ! wrong for a caller with 256 characters
+  character(len=*), intent(out) :: message       ! right for every caller
+```
+
+A procedure that others call takes texts with `len=*` and arrays with `(:)`, so a caller cannot give too little. A larger fixed size
+in an existing interface breaks its callers, also those that are not compiled again.
 
 ## Levels
 
@@ -92,6 +104,7 @@ the same where they overlap.
 |---|---|
 | level *checked*: values, memory, indices, integer range, aliasing, ignored status, contracts | in use. Reported is what is wrong each time |
 | data races of OpenMP | in use for writes by all threads. Open: a write and a read, `do concurrent`, accelerators |
+| size of arguments | constant sizes: rejected by FortFront and ffc. Texts whose length only the running program knows, calls without an interface and callers compiled earlier: the program of ffc stops at the call. Open: arrays of such sizes, a report at the level *strict* |
 | lifetime of pointers | in use for whole variables inside one procedure |
 | level *strict* | first version. Not reported yet: elements of an array without a value, integer overflow and pointers whose memory is perhaps gone. So passing is no proof |
 | run-time check by ffc where a proof is missing | planned |
