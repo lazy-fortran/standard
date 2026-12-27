@@ -35,7 +35,8 @@ subroutine set_config(message)
 ```
 
 A procedure that others call takes texts with `len=*` and arrays with `(:)`, so a caller cannot give too little. A larger fixed size
-in an existing interface breaks its callers, also those that are not compiled again.
+in an existing interface breaks its callers, also those that are not compiled again. Where such an argument is needed, for example in an old
+interface, strict code marks it with `!$fo unsafe(size)` and a reason. Procedures with `bind(c)` have the marker `ffi` already.
 
 ## Levels
 
@@ -58,8 +59,8 @@ At the levels *standard* and *checked*, the run-time checks of the compiler, suc
 !$fo unsafe(pointer): the list is owned by this module and freed in close_list
 ```
 
-The marker holds for its file, and the reason is mandatory. The kinds are `pointer`, `omp` for parallel regions, and `ffi` for everything
-outside of Fortran. `fo lint --strict` reports each such place in a file without the marker. Variables of a module need none: the analysis takes
+The marker holds for its file, and the reason is mandatory. The kinds are `pointer`, `omp` for parallel regions, `ffi` for everything
+outside of Fortran, `size` for arguments with a [size of their own](#size-of-arguments), and `interface` for procedures without an interface. `fo lint --strict` reports each such place in a file without the marker. Variables of a module need none: the analysis takes
 their values as unknown behind every call.
 
 **C and assembly are always unsafe.** There is no safe subset of C here. Calls to C and assembly stand in modules named `*_ffi` with the marker `ffi`,
@@ -104,7 +105,7 @@ the same where they overlap.
 |---|---|
 | level *checked*: values, memory, indices, integer range, aliasing, ignored status, contracts | in use. Reported is what is wrong each time |
 | data races of OpenMP | in use for writes by all threads. Open: a write and a read, `do concurrent`, accelerators |
-| size of arguments | constant sizes: rejected by FortFront and ffc. Texts whose length only the running program knows, calls without an interface and callers compiled earlier: the program of ffc stops at the call. Open: arrays of such sizes, a report at the level *strict* |
+| size of arguments | constant sizes: rejected by FortFront and ffc. Texts whose length only the running program knows, calls without an interface and callers compiled earlier: the program of ffc stops at the call. At the level *strict*, `fo lint` reports every text and array argument with a size of its own and every procedure without an interface. Open: a check at run time for arrays of such sizes |
 | lifetime of pointers | in use for whole variables inside one procedure |
 | level *strict* | first version. Not reported yet: elements of an array without a value, integer overflow and pointers whose memory is perhaps gone. So passing is no proof |
 | run-time check by ffc where a proof is missing | planned |
