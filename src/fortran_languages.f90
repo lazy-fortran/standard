@@ -4,38 +4,13 @@ module fortran_languages
     use fortran_rules, only: all_rules
     implicit none
     private
-    public :: fortran, core, gnu, lfortran_infer, GIVEN
+    public :: fortran, gnu, lfortran_infer, GIVEN
 
     !> Rules that the standard describes in words.
     character(len=*), parameter :: GIVEN = 'letter digit rep-char'
 
     !> A line long enough for each way that is written here.
     integer, parameter :: W = 130
-
-    ! Features: words of the language and rules. What needs them goes with them.
-    character(len=*), parameter :: OLD_FORMS = &
-        'DATA COMMON EQUIVALENCE NAMELIST ENTRY CONTINUE FORMAT GO DOUBLE implicit-spec stmt-function-stmt '// &
-        'arithmetic-if-stmt label-do-stmt alt-return-spec char-length external-subprogram '
-    character(len=*), parameter :: ATTRIBUTES = &
-        'ASYNCHRONOUS BIND CONTIGUOUS DIMENSION OPTIONAL PROTECTED SAVE VALUE VOLATILE '// &
-        'allocatable-stmt intent-stmt intrinsic-stmt parameter-stmt '
-    character(len=*), parameter :: COARRAYS = &
-        'CODIMENSION CRITICAL SYNC LOCK UNLOCK image-selector coarray-spec allocate-coarray-spec '
-    character(len=*), parameter :: POINTERS = &
-        'POINTER TARGET NULLIFY pointer-assignment-stmt null-init initial-data-target proc-component-ref '
-    character(len=*), parameter :: OBJECTS = &
-        'CLASS ABSTRACT EXTENDS SEQUENCE PROCEDURE type-bound-procedure-part select-type-construct type-param-def-stmt '// &
-        'type-param-inquiry type-param-spec private-components-stmt structure-constructor '
-    character(len=*), parameter :: ARRAY_STATEMENTS = &
-        'WHERE FORALL CONCURRENT ac-implied-do '
-    character(len=*), parameter :: OTHER_BLOCKS = &
-        'ASSOCIATE BLOCK ENUM SUBMODULE IMPORT ERROR '
-    character(len=*), parameter :: OWN_OPERATORS = &
-        'OPERATOR ASSIGNMENT defined-unary-op defined-binary-op concat-op '
-    character(len=*), parameter :: INPUT_OUTPUT = &
-        'OPEN CLOSE READ WRITE PRINT WAIT BACKSPACE ENDFILE REWIND FLUSH INQUIRE '
-    character(len=*), parameter :: OTHER_NUMBERS = &
-        'REAL COMPLEX real-literal-constant complex-literal-constant boz-literal-constant power-op complex-part-designator '
 
 contains
 
@@ -224,41 +199,6 @@ contains
         g = used(g - ('CALL RETURN COMMON stmt-function-stmt hollerith-constant O X '// &
             'end-program-stmt end-function-stmt end-subroutine-stmt'))
     end function fortran_i
-
-    !> The subset that FortFront checks as language(core). It goes when FortFront no longer uses it.
-    function core() result(g)
-        type(grammar) :: g
-        g = fortran(2008) - (OLD_FORMS//ATTRIBUTES//COARRAYS//POINTERS//OBJECTS//ARRAY_STATEMENTS//OTHER_BLOCKS// &
-            OWN_OPERATORS//INPUT_OUTPUT//OTHER_NUMBERS//'ELEMENTAL IMPURE PURE STAT ERRMSG MOLD SOURCE '// &
-            'type-spec keyword assumed-size-spec')
-        g = g - [character(len=W) :: &
-            'attr-spec = INTRINSIC', &
-            'component-attr-spec = access-spec', &
-            'declaration-type-spec = TYPE ( intrinsic-type-spec )', &
-            'dummy-arg = *', &
-            'entity-decl = function-name', &
-            'prefix-spec = MODULE', &
-            'prefix-spec = declaration-type-spec', &
-            'procedure-designator = data-ref % binding-name', &
-            'stop-code = scalar-default-char-constant-expr', &
-            'variable = expr']
-        g = g .only. [character(len=W) :: &
-            'array-constructor = lbracket ac-spec rbracket', &
-            'char-selector = length-selector', &
-            'derived-type-stmt = TYPE [ , access-spec ] :: type-name', &
-            'end-interface-stmt = END INTERFACE', &
-            'implied-shape-spec = *', &
-            'interface-stmt = INTERFACE', &
-            'intrinsic-type-spec = INTEGER [ kind-selector ]', &
-            'intrinsic-type-spec = LOGICAL', &
-            'intrinsic-type-spec = CHARACTER char-selector', &
-            'length-selector = ( LEN = type-param-value )', &
-            'loop-control = do-variable = scalar-int-expr , scalar-int-expr [ , scalar-int-expr ]', &
-            'loop-control = WHILE ( scalar-logical-expr )', &
-            'only = generic-spec', &
-            'only = rename', &
-            'return-stmt = RETURN']
-    end function core
 
     !> Fortran 2023 with what nearly all compilers accept beyond it (docs/gnu.md): deleted features that old
     !> programs still have, and extensions that were never in a standard.
