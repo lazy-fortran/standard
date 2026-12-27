@@ -1,7 +1,7 @@
 !> The rules of the editions against what the introductions of the standards say about deleted and new features.
 program test_languages
     use fortgram, only: grammar, check
-    use fortran_languages, only: fortran, core, lfortran_infer, GIVEN
+    use fortran_languages, only: fortran, core, gnu, lfortran_infer, GIVEN
     implicit none
     character(len=1), parameter :: NL = new_line('a')
     logical :: is_passed = .true.
@@ -56,6 +56,7 @@ program test_languages
     call expect_check('2028', check(fortran(2028), GIVEN), &
         unused('numeric-expr dtv-type-spec hex-digit-string inline-instantiation'))
     call expect_check('core', check(core(), GIVEN), unused('char-constant dtv-type-spec hex-digit-string'))
+    call expect_check('gnu', check(gnu(), GIVEN), unused('dtv-type-spec hex-digit-string'))
     call expect_check('lfortran', check(lfortran_infer(), GIVEN), unused('numeric-expr dtv-type-spec hex-digit-string'))
 
     if (.not. is_passed) error stop 1
