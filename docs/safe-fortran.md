@@ -1,11 +1,11 @@
 # Safe Fortran
 
 Safe Fortran is standard Fortran in which every memory error and data race is excluded: by proof, by a check while the
-program runs, or by a marked place that a person has judged. It is a subset, not a dialect. Every program in it is an
-ordinary Fortran program with the same meaning, and any compiler builds it.
+program runs, or by a marked place that a person has judged. It is a property of a program, not a language: every
+compiler builds the program with the same meaning.
 
-Contracts and markers are comments with a fixed form, as the directives of OpenMP are. Safe Fortran is therefore standard Fortran plus
-extensions that a compiler may ignore. They may later become statements of a language. The languages defined here stay as they are.
+Contracts and markers are comments with a fixed form, as the directives of OpenMP are. A compiler may ignore them. They may
+later become statements of a language.
 
 ## Rules
 
@@ -27,16 +27,16 @@ The Fortran standard already demands most of them of the programmer. Safe Fortra
 
 ## Levels
 
+Only the level *strict* aims at a safe program. The others find errors but exclude none.
+
 | Level | Demands | Checked by | For |
 |---|---|---|---|
 | standard | valid Fortran | any compiler | foreign and old code |
 | checked | no certain violation | `fo lint`, the default | libraries and applications |
-| strict | every rule proven for every site, otherwise the site is marked | `fo lint --strict`, [not complete yet](#state) | code others rely on: compilers and kernel in [Core](core.md), later the base libraries |
+| strict | every rule proven for every site, otherwise the site is marked | `fo lint --strict`, [not complete yet](#state) | code others rely on: compilers and kernel, later the base libraries |
 
-F1 enforces memory safety of [Core](core.md#memory-safety) itself, without `fo lint`.
-
-Strict code has no `goto`, `entry` or alternate return, because the analysis cannot follow them. [Core](core.md) is the
-natural language for this level: it has neither pointers nor calls to C and frees its memory by rule.
+Strict code has no `goto`, `entry` or alternate return, because the analysis cannot follow them. The language of [F1](https://github.com/lazy-fortran/ffc/blob/main/docs/f1.md)
+suits this level best: it has neither pointers nor calls to C.
 
 At the levels *standard* and *checked*, the run-time checks of the compiler, such as `gfortran -fcheck=all`, remain necessary in tests.
 
