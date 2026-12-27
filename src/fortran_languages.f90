@@ -4,7 +4,7 @@ module fortran_languages
     use fortran_rules, only: all_rules
     implicit none
     private
-    public :: fortran, core, lfortran_infer, GIVEN
+    public :: fortran, core, gnu, lfortran_infer, GIVEN
 
     !> Rules that the standard describes in words.
     character(len=*), parameter :: GIVEN = 'letter digit rep-char'
@@ -259,6 +259,35 @@ contains
             'only = rename', &
             'return-stmt = RETURN']
     end function core
+
+    !> Fortran 2023 with what nearly all compilers accept beyond it (docs/gnu.md): deleted features that old
+    !> programs still have, and extensions that were never in a standard.
+    function gnu() result(g)
+        type(grammar) :: g
+        g = fortran(2023) + dialect('gnu', [character(len=W) :: &
+            'intrinsic-type-spec = REAL * int-literal-constant', &
+            'intrinsic-type-spec = COMPLEX * int-literal-constant', &
+            'intrinsic-type-spec = LOGICAL * int-literal-constant', &
+            'integer-type-spec = INTEGER * int-literal-constant', &
+            'intrinsic-type-spec = DOUBLE COMPLEX', &
+            'connect-spec = CONVERT = scalar-default-char-expr', &
+            'write-stmt = WRITE ( io-control-spec-list ) , output-item-list', &
+            'action-stmt = pause-stmt', &
+            'pause-stmt = PAUSE [ stop-code ]', &
+            'action-stmt = arithmetic-if-stmt', &
+            'arithmetic-if-stmt = IF ( scalar-numeric-expr ) label , label , label', &
+            'do-construct = nonblock-do-construct', &
+            'nonblock-do-construct = action-term-do-construct', &
+            'nonblock-do-construct = outer-shared-do-construct', &
+            'action-term-do-construct = label-do-stmt do-body do-term-action-stmt', &
+            'do-body = [ execution-part-construct ] ...', &
+            'do-term-action-stmt = action-stmt', &
+            'outer-shared-do-construct = label-do-stmt do-body shared-term-do-construct', &
+            'shared-term-do-construct = outer-shared-do-construct', &
+            'shared-term-do-construct = inner-shared-do-construct', &
+            'inner-shared-do-construct = label-do-stmt do-body do-term-shared-stmt', &
+            'do-term-shared-stmt = action-stmt'])
+    end function gnu
 
     !> Fortran with the inference of LFortran (docs/lfortran-infer.md): a script needs no program unit,
     !> `:=` declares a variable.

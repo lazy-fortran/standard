@@ -35,6 +35,7 @@ from FORTRAN of 1956 on.
 | Small | subset of Fortran | Fortran 2008 to 2023 | [small.md](small.md) | F0, any Fortran compiler | F1 |
 | Core | subset of Fortran | Small, Fortran 2008 to 2023 | [core.md](core.md) | F1, ffc, any Fortran compiler | kernel of FortOS, new ffc and FortFront |
 | Fortran 1956 to 2023 | standard | predecessor | ISO, ANSI and IBM documents, [syntax](../src/fortran_languages.f90) | ffc, by [stages](https://github.com/lazy-fortran/ffc/blob/main/PLAN.md) | programs |
+| gnu | dialect | Fortran 2023 | [gnu.md](gnu.md) | FortFront | checks of existing programs |
 | Fortran 2028 | working draft | Fortran 2023 | J3/26-007r1, [syntax](../src/fortran_languages.f90) | templates by [fortplate](https://github.com/lazy-fortran/fortplate) | generic libraries |
 | LFortran Standard | stricter dialect | Fortran 2028 | [lfortran-standard.md](lfortran-standard.md) | FortFront, ffc | programs |
 | LFortran Infer | dialect | LFortran Standard | [lfortran-infer.md](lfortran-infer.md) | FortFront, ffc | scripts, notebooks |
