@@ -1,6 +1,7 @@
 # Fortrust
 
-**Status:** proposal, nothing decided. It extends [LFortran Infer](lfortran-infer.md) and gives [Safe Fortran](safe-fortran.md) the force of a language.
+**Status:** an experiment on paper from December 2026, not planned. Our code stays standard Fortran, and the checks from step 1 work on it in
+[fortcheck](https://github.com/lazy-fortran/fortcheck). Fortrust would extend [LFortran Infer](lfortran-infer.md) and give [Safe Fortran](safe-fortran.md) the force of a language.
 
 Fortrust is Fortran in which the compiler excludes memory errors, data races and forgotten errors. It has traits, variants and error values, and no
 lifetimes, no reference types and no garbage collector.
