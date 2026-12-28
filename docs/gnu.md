@@ -12,6 +12,15 @@ this organisation do not use it.
 | `complex*16`, `double complex` | `complex(real64)`, the number after `*` counts the bytes of both parts |
 | `write (*, *), a` | `write (*, *) a` |
 | `convert=` in `open` | none |
+| `assign 10 to i`, `goto i` | `select case`, a procedure pointer |
+| `parameter a = 1`, without parentheses | `parameter (a = 1)` |
+| `integer i /1/` | `integer :: i = 1` |
+| `static`, `automatic` as attribute and as statement | `save`, a local variable without `save` |
+| `byte` | `integer(int8)` |
+| `type *, a` | `print *, a` |
+| `4habcd` | `'abcd'`. As a number it has the bytes of the text, with blanks at the end |
+| `pointer (p, a(10))` | `c_f_pointer`: `p` is an integer with the address of `a` |
+| `%val(x)`, `%ref(x)`, `%loc(x)` | a `value` argument, a normal argument, `c_loc(x)` |
 | arithmetic `if`, `pause`, a `do` loop that ends with any labelled statement or shares it | deleted features |
 
 The rules are in [`fortran_languages.f90`](../src/fortran_languages.f90), procedure `gnu`.

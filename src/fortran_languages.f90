@@ -145,7 +145,7 @@ contains
             'do-limit = scalar-int-variable-name', &
             'actual-arg = hollerith-constant', &
             'data-stmt-constant = hollerith-constant', &
-            'hollerith-constant = c H rep-char [ rep-char ] ...']
+            'hollerith-constant = digit-string H rep-char [ rep-char ] ...']
     end function fortran_66
 
     !> FORTRAN II of 1958, from the manual for the IBM 709 and 7090 of January 1961.
@@ -226,7 +226,31 @@ contains
             'shared-term-do-construct = outer-shared-do-construct', &
             'shared-term-do-construct = inner-shared-do-construct', &
             'inner-shared-do-construct = label-do-stmt do-body do-term-shared-stmt', &
-            'do-term-shared-stmt = action-stmt'])
+            'do-term-shared-stmt = action-stmt', &
+            'action-stmt = assign-stmt', &
+            'assign-stmt = ASSIGN label TO scalar-int-variable', &
+            'action-stmt = assigned-goto-stmt', &
+            'assigned-goto-stmt = GO TO scalar-int-variable [ [ , ] ( label-list ) ]', &
+            'literal-constant = hollerith-constant', &
+            'hollerith-constant = digit-string H rep-char [ rep-char ] ...', &
+            'intrinsic-type-spec = BYTE', &
+            'print-stmt = TYPE * [ , output-item-list ]', &
+            'print-stmt = TYPE label [ , output-item-list ]', &
+            'attr-spec = AUTOMATIC', &
+            'attr-spec = STATIC', &
+            'other-specification-stmt = automatic-stmt', &
+            'automatic-stmt = AUTOMATIC [ :: ] object-name-list', &
+            'other-specification-stmt = static-stmt', &
+            'static-stmt = STATIC [ :: ] object-name-list', &
+            'parameter-stmt = PARAMETER named-constant-def-list', &
+            'entity-decl = object-name [ ( array-spec ) ] [ * char-length ] old-initialization', &
+            'old-initialization = / data-stmt-value-list /', &
+            'cray-pointer-stmt = POINTER cray-pointer-list', &
+            'cray-pointer = ( scalar-int-variable-name , object-name [ ( array-spec ) ] )', &
+            'other-specification-stmt = cray-pointer-stmt', &
+            'actual-arg = % VAL ( expr )', &
+            'actual-arg = % REF ( expr )', &
+            'actual-arg = % LOC ( expr )'])
     end function gnu
 
     !> Fortran with the inference of LFortran (docs/lfortran-infer.md): a script needs no program unit,
