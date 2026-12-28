@@ -37,7 +37,7 @@ contains
         if ((form == 'subroutine') .neqv. (result == 'none')) error stop 'a function needs a result, a subroutine none'
         write (unit, '(a,i0)') 'subroutine s', number
         write (unit, '(a)') 'implicit none', 'intrinsic :: '//trim(name), 'integer :: i, i1(13)', 'real :: r, r1(2)', &
-            'complex :: c', 'double complex :: z', 'logical :: l', 'character(len=20) :: h', declaration_of(result)
+            'complex :: c', 'double complex :: z', 'double precision :: d', 'logical :: l', 'character(len=20) :: h', declaration_of(result)
         call write_call(name, form, values_of(arguments, .true.))
         call write_call(name, form, values_of(arguments, .false.))
         write (unit, '(a)') 'end subroutine'
@@ -53,7 +53,7 @@ contains
         character(len=*), intent(in) :: result
         character(len=:), allocatable :: text
         select case (result)
-        case ('integer', 'long', 'real', 'double', 'part')
+        case ('integer', 'short', 'long', 'real', 'double', 'part', 'second')
             text = 'real :: x'
         case ('complex', 'double-complex', 'first')
             text = 'complex :: x'
