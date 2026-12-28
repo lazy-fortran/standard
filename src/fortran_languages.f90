@@ -4,13 +4,13 @@ module fortran_languages
     use fortran_rules, only: all_rules
     implicit none
     private
-    public :: fortran, gnu, lfortran_infer, GIVEN
+    public :: fortran, gnu, lfortran, lfortran_infer, GIVEN
 
     !> Rules that the standard describes in words.
     character(len=*), parameter :: GIVEN = 'letter digit rep-char'
 
     !> A line long enough for each way that is written here.
-    integer, parameter :: W = 130
+    integer, parameter :: W = 150
 
 contains
 
@@ -44,6 +44,12 @@ contains
             g = g + ['int-constant-subobject = constant-subobject']
         case (2008)
             g = g + ['other-specification-stmt = contiguous-stmt']
+        case (2028)
+            g = g .only. [character(len=W) :: 'templated-subroutine-stmt = prefix SUBROUTINE template-name ( '// &
+                'deferred-arg-name-list ) ( [ dummy-arg-list ] ) [ proc-language-binding-spec ]']
+            g = g + [character(len=W) :: 'procedure-designator = inline-instantiation', &
+                'module-subprogram = templated-func-subprogram', & ! 5.1 has an older R1408 than 14.2
+                'module-subprogram = templated-subr-subprogram']
         end select
     end function fortran
 
@@ -253,11 +259,24 @@ contains
             'actual-arg = % LOC ( expr )'])
     end function gnu
 
-    !> Fortran with the inference of LFortran (docs/lfortran-infer.md): a script needs no program unit,
-    !> `:=` declares a variable.
+    !> Fortran 2028 as LFortran has it (docs/lfortran-standard.md): templates with braces everywhere, inline
+    !> instantiation, and declarations between statements.
+    function lfortran() result(g)
+        type(grammar) :: g
+        g = fortran(2028) + dialect('lfortran', [character(len=W) :: &
+            'template-stmt = TEMPLATE template-name { [ deferred-arg-name-list ] }', &
+            'templated-function-stmt = prefix FUNCTION template-name { deferred-arg-name-list } '// &
+                '( [ dummy-arg-name-list ] ) [ suffix ]', &
+            'templated-subroutine-stmt = prefix SUBROUTINE template-name { deferred-arg-name-list } '// &
+                '[ ( [ dummy-arg-list ] ) [ proc-language-binding-spec ] ]', &
+            'execution-part-construct = type-declaration-stmt', &
+            'execution-part-construct = instantiate-stmt'])
+    end function lfortran
+
+    !> The same with inference (docs/lfortran-infer.md): a script needs no program unit, `:=` declares a variable.
     function lfortran_infer() result(g)
         type(grammar) :: g
-        g = fortran(2023) + dialect('lfortran', [character(len=W) :: &
+        g = lfortran() + dialect('infer', [character(len=W) :: &
             'program-unit = script', &
             'script = script-part [ script-part ] ...', &
             'script-part = use-stmt', &
