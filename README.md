@@ -49,7 +49,7 @@ of the standards are not in them.
 | [Safe Fortran](docs/safe-fortran.md) | rules against memory errors and data races, levels, contracts |
 | [LFortran Standard](docs/lfortran-standard.md), [Infer](docs/lfortran-infer.md) | stricter dialect, inferred types |
 | [LFortran Design](docs/lfortran-design.md), [Rationale](docs/design-rationale.md) | overview and reasons |
-| [Fortrust](docs/fortrust-proposal.md), [Traits](docs/traits-proposal.md), [Arrays](docs/arrays-proposal.md), [Synthesis](docs/lfortran-synthesis.md), [Module interfaces](docs/module-interface-signatures.md) | proposals |
+| [Traits](docs/traits-proposal.md), [Arrays](docs/arrays-proposal.md), [Synthesis](docs/lfortran-synthesis.md), [Module interfaces](docs/module-interface-signatures.md) | proposals |
 
 The ANTLR grammars and Python tools that were here before are in the tag
 [`antlr-grammars`](https://github.com/lazy-fortran/standard/tree/antlr-grammars).
