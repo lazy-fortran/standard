@@ -17,6 +17,7 @@ this organisation do not use it.
 | `integer i /1/` | `integer :: i = 1` |
 | `static`, `automatic` as attribute and as statement | `save`, a local variable without `save` |
 | `byte` | `integer(int8)` |
+| `unsigned`, `unsigned(int64)`, `1u`, `1u_8` | none, see below |
 | `type *, a` | `print *, a` |
 | `4habcd` | `'abcd'`. As a number it has the bytes of the text, with blanks at the end |
 | `pointer (p, a(10))` | `c_f_pointer`: `p` is an integer with the address of `a` |
@@ -39,6 +40,7 @@ The table in [`gnu_intrinsics.f90`](../src/gnu_intrinsics.f90) has the arguments
 | `besj0`, `besj1`, `besjn`, `besy0`, `besy1`, `besyn`, each also with `d` in front | `bessel_j0`, `bessel_j1`, `bessel_jn`, `bessel_y0`, `bessel_y1`, `bessel_yn` |
 | `zabs`, `zcos`, `zexp`, `zlog`, `zsin`, `zsqrt`, each also with `cd` in place of `z` | `abs`, `cos`, `exp`, `log`, `sin`, `sqrt` |
 | `int2`, `int8` | `int` with a kind |
+| `uint`, `umaskl`, `umaskr`, `selected_unsigned_kind` | `int`, `maskl`, `maskr`, `selected_int_kind` for integers without sign |
 | `isnan` | `ieee_is_nan` |
 | `cotan`, `cotand` | `1/tan`, `1/tand` |
 | `sizeof`, `loc` | `c_sizeof`, `c_loc` |
@@ -53,6 +55,17 @@ The table in [`gnu_intrinsics.f90`](../src/gnu_intrinsics.f90) has the arguments
 | `access`, `chdir`, `chmod`, `getcwd`, `link`, `symlnk`, `rename`, `unlink`, `umask`, `stat`, `lstat`, `fstat` | none |
 | `fnum`, `isatty`, `ttynam`, `getpid`, `getuid`, `getgid`, `getlog`, `hostnm`, `kill`, `sleep` | none |
 | `ierrno`, `gerror`, `perror`, `backtrace` | none |
+
+## Integers without sign
+
+`unsigned(k)` has the values 0 to 2**(8k) - 1, and its operations are modulo 2**(8k). It has the kinds of `integer`.
+
+- An operation or an assignment has only unsigned operands or none. Procedures convert: `uint(a [, kind])` from any number,
+  `int`, `real` and `cmplx` back.
+- `-u` is 2**(8k) - u.
+- Array indices, kinds, sizes, limits of loops and counts of shifts are integers with sign.
+- Bit functions, `mod`, `min`, `max`, `sum`, `maxval`, `matmul`, `random_number`, `transfer` and `select case` work as for `integer`.
+- `iso_fortran_env` has `uint8` to `uint64`, `iso_c_binding` has `c_unsigned`, `c_uint8_t` and the like.
 
 ## Rules that are relaxed
 

@@ -13,7 +13,7 @@ program test_gnu_intrinsics
         call write_calls(i, rows(i))
     end do
     close (unit)
-    call execute_command_line('gfortran -std=gnu -w -fsyntax-only -fmax-errors=0 '//SOURCE//' 2> '//MESSAGES, &
+    call execute_command_line('gfortran -std=gnu -funsigned -w -fsyntax-only -fmax-errors=0 '//SOURCE//' 2> '//MESSAGES, &
         exitstat=status)
     if (status /= 0) then
         call execute_command_line('cat '//MESSAGES)
@@ -26,7 +26,7 @@ contains
     subroutine write_calls(number, row)
         integer, intent(in) :: number
         character(len=*), intent(in) :: row
-        character(len=20) :: name, form, result
+        character(len=30) :: name, form, result
         character(len=:), allocatable :: arguments
         integer :: at
         at = 1
@@ -38,8 +38,15 @@ contains
         write (unit, '(a,i0)') 'subroutine s', number
         write (unit, '(a)') 'implicit none', 'intrinsic :: '//trim(name), 'integer :: i, i1(13)', 'real :: r, r1(2)', &
             'complex :: c', 'double complex :: z', 'double precision :: d', 'logical :: l', 'character(len=20) :: h', declaration_of(result)
-        call write_call(name, form, values_of(arguments, .true.))
-        call write_call(name, form, values_of(arguments, .false.))
+        if (name == 'selected_unsigned_kind') then   ! gfortran 16 crashes if the argument of these is a variable
+            call write_call(name, form, '3')
+        else if (name == 'umaskl' .or. name == 'umaskr') then
+            call write_call(name, form, '3, 4')
+            call write_call(name, form, '3')
+        else
+            call write_call(name, form, values_of(arguments, .true.))
+            call write_call(name, form, values_of(arguments, .false.))
+        end if
         write (unit, '(a)') 'end subroutine'
     end subroutine write_calls
 
@@ -57,6 +64,8 @@ contains
             text = 'real :: x'
         case ('complex', 'double-complex', 'first')
             text = 'complex :: x'
+        case ('unsigned')
+            text = 'unsigned :: x'
         case ('logical')
             text = 'logical :: x'
         case ('text')
@@ -89,6 +98,7 @@ contains
             if (letter == 't') letter = first
             if (first == ' ') first = letter
             if (text /= '') text = text//', '
+            if (word(:mark - 1) == 'kind') letter = '4'
             text = text//letter
             if (word(mark + 2:mark + 2) == '1') text = text//'1'
         end do

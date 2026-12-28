@@ -240,6 +240,8 @@ contains
             'literal-constant = hollerith-constant', &
             'hollerith-constant = digit-string H rep-char [ rep-char ] ...', &
             'intrinsic-type-spec = BYTE', &
+            'intrinsic-type-spec = UNSIGNED [ kind-selector ]', &
+            'int-literal-constant = digit-string U [ _ kind-param ]', &
             'print-stmt = TYPE * [ , output-item-list ]', &
             'print-stmt = TYPE label [ , output-item-list ]', &
             'attr-spec = AUTOMATIC', &
