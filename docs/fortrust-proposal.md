@@ -73,20 +73,21 @@ Fourteen small programs, one error each, in Fortran and Rust (December 2026, gfo
 | `call push(l, l%item(1))`, and `push` moves `l%item` | - | reported | rejected |
 | argument is a module variable that the procedure frees | - | reported | rejected |
 | pointer stored in a component, target freed | - | only "pointer" | rejected |
-| type with `final` copied, freed twice | - | only "pointer" | rejected |
-| OpenMP loop reads what another iteration writes | - | only "parallel region" | rejected |
-| `x(1:5)` changed, `x(k:k+4)` read in one call | - | - | rejected |
-| one variant forgotten in `select case` | warning | - | rejected |
-| status never read before the program ends | - | - | warning |
-| integer overflow | - | - | stops in debug builds |
+| type with `final` copied, freed twice | - | reported | rejected |
+| OpenMP loop reads what another iteration writes | - | reported | rejected |
+| `x(1:5)` changed, `x(k:k+4)` read in one call | - | strict | rejected |
+| one variant forgotten in `select case` | warning | strict | rejected |
+| status never read before the program ends | - | reported | warning |
+| integer overflow | - | strict | stops in debug builds |
 
-fortcheck names the error in 7 of 14, demands a marker in 3 and says nothing about 4. rustc rejects 12.
+*Reported* is the default level of fortcheck, *strict* its level for unproven places. fortcheck names the error in 13 of 14, 8 of them by default. Before step 1 of
+the [order of work](#order-of-work) it was 7. For the pointer in a component, *strict* demands a marker with a reason. rustc rejects 12.
 
 Two further results matter for the design:
 
-- `v%push(v%items(3))` with the vector of fortstd reads freed memory when the vector grows. The program printed -1838820433 instead of 3. fortcheck is
-  silent, because it skips type-bound procedures. No call of this form was found in our sources.
-- The same race written with `do concurrent` passes the level *strict* without a report.
+- `v%push(v%items(3))` with the vector of fortstd reads freed memory when the vector grows. The program printed -1838820433 instead of 3. fortcheck
+  reports it. No call of this form was found in our sources.
+- *strict* lists many places in code that was not written for it: 9,543 in the 18,000 lines of FortFront, 8,954 of them without integer overflow.
 
 ## Language
 
@@ -309,8 +310,8 @@ chain from machine code does not depend on Fortrust.
 
 Each step is useful without the next.
 
-1. **Rules on ordinary Fortran.** Close the gaps of the table above in fortcheck: type-bound procedures, sections, `do concurrent`, `final`, variants. The fourteen
-   programs become tests. Done when strict mode reports all of them by their cause.
+1. **Rules on ordinary Fortran.** Done in fortcheck: type-bound procedures, sections, iterations of parallel loops, `final`, variants, overflow. A pointer in a
+   component keeps its marker, because safe Fortrust has no pointers.
 2. **Trial.** Convert fortstd and one program of more than 3,000 lines to rules 1 to 8. Count changed lines, copies and unsafe places. **Stop here if more than 2 % of the
    lines need an unsafe place or time grows by more than 10 %.**
 3. **Errors and variants**, translated to Fortran 2018. First user: the 736 lines in fo.
