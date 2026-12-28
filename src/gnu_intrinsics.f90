@@ -4,9 +4,9 @@
 !>
 !> Form: elemental, function or subroutine. A name can have a row as a function and one as a subroutine.
 !> Result: first (the type of the first argument), part (real with the kind of a complex argument), integer,
-!> second (that of the second one), short (integer(int16)), long (integer(int64)), real, double, complex, double-complex, logical, text, none.
+!> second (that of the second one), unsigned (an integer without sign, with the kind of `kind`), short (integer(int16)), long (integer(int64)), real, double, complex, double-complex, logical, text, none.
 !> Arguments: a name, `:` or `?` if it can be missing, then what is accepted: i integer, r real, c complex,
-!> d real(real64), z complex(real64), l logical, h character, t the type of the first argument, . all types. After it `=` one
+!> d real(real64), z complex(real64), l logical, h character, b a pattern like z'ff', t the type of the first argument, . all types. After it `=` one
 !> value, `1` an array with one dimension.
 module gnu_intrinsics
     implicit none
@@ -69,6 +69,10 @@ contains
             'zsqrt      elemental  first           x:z', &
             'int2       elemental  short           a:irc', &
             'int8       elemental  long            a:irc', &
+            'uint       elemental  unsigned        a:ircb kind?i=', &
+            'umaskl     elemental  unsigned        i:i kind?i=', &
+            'umaskr     elemental  unsigned        i:i kind?i=', &
+            'selected_unsigned_kind function integer r:i=', &
             'lshift     elemental  first           i:i shift:i', &
             'rshift     elemental  first           i:i shift:i', &
             'sizeof     function   long            x:.', &
