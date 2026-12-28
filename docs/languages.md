@@ -47,6 +47,7 @@ An extension adds to one language of the table and is not a language of its own.
 | traits, `{T}` generics of procedures | LFortran Standard | proposal | [traits-proposal.md](traits-proposal.md) |
 | contracts for shape and rank, explicit broadcasting | LFortran Standard | proposal | [arrays-proposal.md](arrays-proposal.md) |
 | Synthesis: symbolic derivation, contracts, proof obligations | LFortran Infer | proposal | [lfortran-synthesis.md](lfortran-synthesis.md) |
+| Fortrust: safety rules, variants, errors, contracts, `unsafe` | LFortran Infer | proposal | [fortrust-proposal.md](fortrust-proposal.md) |
 | interface signatures of modules | all with modules | proposal, no syntax | [module-interface-signatures.md](module-interface-signatures.md) |
 
 ## Rules
