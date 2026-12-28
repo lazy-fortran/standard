@@ -60,8 +60,7 @@ program test_languages
     call expect_check('2008', check(fortran(2008), GIVEN), unused('char-constant dimension-spec dtv-type-spec hex-digit-string'))
     call expect_check('2018', check(fortran(2018), GIVEN), unused('dimension-spec numeric-expr dtv-type-spec hex-digit-string'))
     call expect_check('2023', check(fortran(2023), GIVEN), unused('numeric-expr dtv-type-spec hex-digit-string'))
-    call expect_check('2028', check(fortran(2028), GIVEN), &
-        unused('numeric-expr dtv-type-spec hex-digit-string inline-instantiation'))
+    call expect_check('2028', check(fortran(2028), GIVEN), unused('numeric-expr dtv-type-spec hex-digit-string'))
     call expect_check('gnu', check(gnu(), GIVEN), unused('dtv-type-spec hex-digit-string'))
     call expect_check('lfortran', check(lfortran_infer(), GIVEN), unused('numeric-expr dtv-type-spec hex-digit-string'))
 

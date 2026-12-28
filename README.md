@@ -15,7 +15,7 @@ languages from it with [fortgram](https://github.com/lazy-fortran/fortgram):
 g = fortran(2018)                                                ! an edition
 g = fortran(1977) - 'CHARACTER PARAMETER SAVE if-construct'      ! an older one: the next one without what that added
 g = fortran(2008) - (OLD_FORMS//COARRAYS//POINTERS)              ! a subset
-g = fortran(2023) + dialect('lfortran', ['program-unit = script', ...])
+g = lfortran() + dialect('infer', ['program-unit = script', ...])
 ```
 
 | Language | Rules from |
@@ -25,10 +25,11 @@ g = fortran(2023) + dialect('lfortran', ['program-unit = script', ...])
 | `fortran(1966)`, `fortran(1977)` | the two ANSI standards |
 | `fortran(1990)` to `fortran(2023)` | last free draft of each ISO standard, read by a program |
 | `fortran(2028)` | current draft, read by a program |
+| `lfortran()` | [LFortran Standard](docs/lfortran-standard.md): Fortran 2028 with templates in braces |
 | `lfortran_infer()` | [LFortran Infer](docs/lfortran-infer.md): scripts and `:=` |
 
 ```sh
-fpm run show_language -- 2018                       # all rules, also: gnu, lfortran
+fpm run show_language -- 2018                       # all rules, also: gnu, lfortran, infer
 fpm run show_language -- 2018 2023                  # what Fortran 2023 adds and takes away
 fpm test                                            # deleted and new features, missing and unused rules
 drafts/download.sh FOLDER                           # the texts are not part of this repository

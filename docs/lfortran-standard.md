@@ -159,6 +159,47 @@ end subroutine
 
 ---
 
+## Templates
+
+Templates, requirements and instantiations are those of the Fortran 2028 draft (J3/26-007r1, clause 16) with one change of the syntax:
+the deferred arguments stand in braces in the definition too, as the actual ones do.
+
+```fortran
+template sums {t, plus}             ! draft: template sums(t, plus)
+    deferred type :: t
+    deferred interface
+        function plus(x, y) result(z)
+            type(t), intent(in) :: x, y
+            type(t) :: z
+        end function
+    end interface
+contains
+    function twice(x) result(z)
+        type(t), intent(in) :: x
+        type(t) :: z
+        z = plus(x, x)
+    end function
+end template
+
+template subroutine swap{t}(x, y)   ! draft: template subroutine swap(t)(x, y)
+
+instantiate sums {integer, operator(+)}, only: twice_int => twice
+call swap{real}(a, b)
+```
+
+LFortran Standard also has these rules, which the draft leaves open or has otherwise:
+
+| Rule | Example |
+|---|---|
+| `only:` reaches names that are private in the template | `instantiate t {real}, only: helper` |
+| an interface for a deferred argument needs no word `deferred` | `interface` with the body of `plus` |
+| an operator of the template for a deferred type comes before that of the language | `x + y` calls `plus` for `t = integer` |
+| type declarations and `instantiate` can stand between statements and belong to the whole unit | `x = 1` then `integer :: k` |
+
+Without `only:` a name in the rename list is known by its new name alone, as after `use`.
+
+---
+
 ## Build Modes
 
 LFortran Standard can be combined with build modes:
@@ -190,7 +231,8 @@ LFortran Standard has **one-way compatibility** with ISO Fortran 2023:
 - ISO code relying on implicit argument casting will fail
 - ISO code relying on LHS array reallocation may fail at runtime
 
-LFortran Standard is a **strict subset** of valid Fortran 2023 - it accepts only code that follows best practices.
+Apart from [templates](#templates) and declarations between statements, LFortran Standard is a **strict subset** of valid Fortran 2023 -
+it accepts only code that follows best practices.
 
 ### With Other Compilers
 
