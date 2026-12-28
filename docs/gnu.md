@@ -25,6 +25,11 @@ The table in [`gnu_intrinsics.f90`](../src/gnu_intrinsics.f90) has the arguments
 |---|---|
 | `dcmplx`, `complex`, `dconjg`, `dfloat`, `dreal`, `dimag` | `cmplx`, `cmplx`, `conjg`, `real`, `real`, `aimag` |
 | `imag`, `imagpart`, `realpart` | `aimag`, `aimag`, `real` |
+| `dasinh`, `dacosh`, `datanh`, `derf`, `derfc`, `dgamma` | `asinh`, `acosh`, `atanh`, `erf`, `erfc`, `gamma` |
+| `algama`, `dlgama` | `log_gamma` |
+| `besj0`, `besj1`, `besjn`, `besy0`, `besy1`, `besyn`, each also with `d` in front | `bessel_j0`, `bessel_j1`, `bessel_jn`, `bessel_y0`, `bessel_y1`, `bessel_yn` |
+| `zabs`, `zcos`, `zexp`, `zlog`, `zsin`, `zsqrt`, each also with `cd` in place of `z` | `abs`, `cos`, `exp`, `log`, `sin`, `sqrt` |
+| `int2`, `int8` | `int` with a kind |
 | `isnan` | `ieee_is_nan` |
 | `cotan`, `cotand` | `1/tan`, `1/tand` |
 | `sizeof`, `loc` | `c_sizeof`, `c_loc` |

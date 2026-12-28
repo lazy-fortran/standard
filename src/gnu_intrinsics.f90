@@ -4,9 +4,9 @@
 !>
 !> Form: elemental, function or subroutine. A name can have a row as a function and one as a subroutine.
 !> Result: first (the type of the first argument), part (real with the kind of a complex argument), integer,
-!> long (integer(int64)), real, double, complex, double-complex, logical, text, none.
+!> second (that of the second one), short (integer(int16)), long (integer(int64)), real, double, complex, double-complex, logical, text, none.
 !> Arguments: a name, `:` or `?` if it can be missing, then what is accepted: i integer, r real, c complex,
-!> z complex(real64), l logical, h character, t the type of the first argument, . all types. After it `=` one
+!> d real(real64), z complex(real64), l logical, h character, t the type of the first argument, . all types. After it `=` one
 !> value, `1` an array with one dimension.
 module gnu_intrinsics
     implicit none
@@ -35,6 +35,40 @@ contains
             'and        elemental  first           i:il j:t', &
             'or         elemental  first           i:il j:t', &
             'xor        elemental  first           i:il j:t', &
+            'dasinh     elemental  first           x:d', &
+            'dacosh     elemental  first           x:d', &
+            'datanh     elemental  first           x:d', &
+            'derf       elemental  first           x:d', &
+            'derfc      elemental  first           x:d', &
+            'dgamma     elemental  first           x:d', &
+            'algama     elemental  first           x:r', &
+            'dlgama     elemental  first           x:d', &
+            'besj0      elemental  first           x:r', &
+            'dbesj0     elemental  first           x:d', &
+            'besj1      elemental  first           x:r', &
+            'dbesj1     elemental  first           x:d', &
+            'besy0      elemental  first           x:r', &
+            'dbesy0     elemental  first           x:d', &
+            'besy1      elemental  first           x:r', &
+            'dbesy1     elemental  first           x:d', &
+            'besjn      elemental  second          n:i x:r', &
+            'dbesjn     elemental  second          n:i x:d', &
+            'besyn      elemental  second          n:i x:r', &
+            'dbesyn     elemental  second          n:i x:d', &
+            'cdabs      elemental  part            a:z', &
+            'zabs       elemental  part            a:z', &
+            'cdcos      elemental  first           x:z', &
+            'zcos       elemental  first           x:z', &
+            'cdexp      elemental  first           x:z', &
+            'zexp       elemental  first           x:z', &
+            'cdlog      elemental  first           x:z', &
+            'zlog       elemental  first           x:z', &
+            'cdsin      elemental  first           x:z', &
+            'zsin       elemental  first           x:z', &
+            'cdsqrt     elemental  first           x:z', &
+            'zsqrt      elemental  first           x:z', &
+            'int2       elemental  short           a:irc', &
+            'int8       elemental  long            a:irc', &
             'lshift     elemental  first           i:i shift:i', &
             'rshift     elemental  first           i:i shift:i', &
             'sizeof     function   long            x:.', &
