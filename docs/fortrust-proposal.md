@@ -121,6 +121,7 @@ end do
 
 - `:=` declares a variable with the type of the right side. In a module, an unknown name with `=` stays an error, so a typing mistake never creates a variable.
 - `do i := 1, n` declares `i` for the loop alone. `stat := e` declares the error variable of a call: `x := read_grid(path, stat := e)`. Both are new compared with LFortran Infer.
+- `name := variable` works for every argument with `intent(out)` and for the results of statements: `open (newunit := u, file=path, iostat := code)`.
 - Arguments, results and components always have written types. So a reader sees every interface, and each procedure is translated alone.
 - A variable or import that nothing uses is an error, as in Go. Interactive use does not demand it.
 - An error that reaches the end of a script is printed with its place, and the program ends with a status other than 0.
@@ -207,6 +208,8 @@ subroutine sort{ordered :: T}(x)
 | `implements`, only in the module of the trait or of the type | implementations for all types with a property |
 | `{T}` for procedures and types, chosen from the arguments | generic methods, structural conformance |
 | `class(ordered)` for a choice while the program runs | new forms of inheritance |
+
+Generic code may copy a `T`, so a type with `final` is not accepted for it. `{ordered, moved :: T}` accepts such types and permits only `move_alloc`.
 
 A generic body is checked once against its traits, never again for each type. The templates of the 2028 draft stay valid and share the mechanism in
 the compiler. New code uses traits.
