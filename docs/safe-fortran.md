@@ -104,9 +104,9 @@ the same where they overlap.
 | Part | State |
 |---|---|
 | level *checked*: values, memory, indices, integer range, aliasing, ignored status, contracts | in use. Reported is what is wrong each time |
-| data races of OpenMP | in use for writes by all threads. Open: a write and a read, `do concurrent`, accelerators |
+| data races of OpenMP | in use for writes by all threads, and for elements that two iterations use, also in `do concurrent`. Open: accelerators, fixed form |
 | size of arguments | constant sizes: rejected by FortFront and ffc. Texts whose length only the running program knows, calls without an interface and callers compiled earlier: the program of ffc stops at the call. At the level *strict*, `fo lint` reports every text and array argument with a size of its own and every procedure without an interface. Open: a check at run time for arrays of such sizes |
 | lifetime of pointers | in use for whole variables inside one procedure |
-| level *strict* | first version. Not reported yet: elements of an array without a value, integer overflow and pointers whose memory is perhaps gone. So passing is no proof |
+| level *strict* | first version. Not reported yet: elements of an array without a value, overflow of 64-bit integers and pointers whose memory is perhaps gone. So passing is no proof |
 | run-time check by ffc where a proof is missing | planned |
 | proof that the analysis itself is right | none |
