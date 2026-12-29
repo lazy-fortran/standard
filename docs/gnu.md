@@ -10,7 +10,7 @@ this organisation do not use it.
 |---|---|
 | `real*8`, `integer*4`, `logical*1` | `real(real64)`, `integer(int32)`, `logical(...)` |
 | `complex*16`, `double complex` | `complex(real64)`, the number after `*` counts the bytes of both parts |
-| `write (*, *), a` | `write (*, *) a` |
+| `write (*, *), a` and `read (5, *), a` | `write (*, *) a` and `read (5, *) a` |
 | `convert=` in `open` | none |
 | `assign 10 to i`, `goto i` | `select case`, a procedure pointer |
 | `parameter a = 1`, without parentheses | `parameter (a = 1)` |

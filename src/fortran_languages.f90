@@ -218,6 +218,7 @@ contains
             'intrinsic-type-spec = DOUBLE COMPLEX', &
             'connect-spec = CONVERT = scalar-default-char-expr', &
             'write-stmt = WRITE ( io-control-spec-list ) , output-item-list', &
+            'read-stmt = READ ( io-control-spec-list ) , input-item-list', &
             'action-stmt = pause-stmt', &
             'pause-stmt = PAUSE [ stop-code ]', &
             'action-stmt = arithmetic-if-stmt', &
