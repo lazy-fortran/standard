@@ -11,7 +11,7 @@ this organisation do not use it.
 | `real*8`, `integer*4`, `logical*1` | `real(real64)`, `integer(int32)`, `logical(...)` |
 | `complex*16`, `double complex` | `complex(real64)`, the number after `*` counts the bytes of both parts |
 | `write (*, *), a` and `read (5, *), a` | `write (*, *) a` and `read (5, *) a` |
-| `convert=` in `open` | none |
+| `convert=`, `carriagecontrol=` and `share=` in `open` and `inquire`, the last two only with `-fdec` | none |
 | `assign 10 to i`, `goto i` | `select case`, a procedure pointer |
 | `parameter a = 1`, without parentheses | `parameter (a = 1)` |
 | `integer i /1/` | `integer :: i = 1` |
@@ -36,7 +36,7 @@ The table in [`gnu_intrinsics.f90`](../src/gnu_intrinsics.f90) has the arguments
 | `dcmplx`, `complex`, `dconjg`, `dfloat`, `dreal`, `dimag` | `cmplx`, `cmplx`, `conjg`, `real`, `real`, `aimag` |
 | `imag`, `imagpart`, `realpart` | `aimag`, `aimag`, `real` |
 | `dasinh`, `dacosh`, `datanh`, `derf`, `derfc`, `dgamma` | `asinh`, `acosh`, `atanh`, `erf`, `erfc`, `gamma` |
-| `algama`, `dlgama` | `log_gamma` |
+| `algama`, `dlgama`, `lgamma` | `log_gamma` |
 | `besj0`, `besj1`, `besjn`, `besy0`, `besy1`, `besyn`, each also with `d` in front | `bessel_j0`, `bessel_j1`, `bessel_jn`, `bessel_y0`, `bessel_y1`, `bessel_yn` |
 | `zabs`, `zcos`, `zexp`, `zlog`, `zsin`, `zsqrt`, each also with `cd` in place of `z` | `abs`, `cos`, `exp`, `log`, `sin`, `sqrt` |
 | `int2`, `int8` | `int` with a kind |
