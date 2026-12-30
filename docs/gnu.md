@@ -42,7 +42,9 @@ The table in [`gnu_intrinsics.f90`](../src/gnu_intrinsics.f90) has the arguments
 | `int2`, `int8` | `int` with a kind |
 | `uint`, `umaskl`, `umaskr`, `selected_unsigned_kind` | `int`, `maskl`, `maskr`, `selected_int_kind` for integers without sign |
 | `isnan` | `ieee_is_nan` |
-| `cotan`, `cotand` | `1/tan`, `1/tand` |
+| `cotan`, `cotand`, `dcotan`, `dcotand` | `1/tan`, `1/tand` |
+| `dacosd`, `dasind`, `datand`, `datan2d`, `dcosd`, `dsind`, `dtand` | `acosd`, `asind`, `atand`, `atan2d`, `cosd`, `sind`, `tand` |
+| `lnblnk` | `len_trim` |
 | `sizeof`, `loc` | `c_sizeof`, `c_loc` |
 | `and`, `or`, `xor`, `lshift`, `rshift` | `iand`, `ior`, `ieor`, `shiftl`, `shifta` |
 | `etime`, `dtime`, `second`, `mclock`, `mclock8` | `cpu_time` |

@@ -20,7 +20,7 @@ contains
     function gnu_procedures() result(rows)
         character(len=W), allocatable :: rows(:)
         rows = [character(len=W) :: &
-            'dcmplx     elemental  double-complex  x:irc y?ir', &
+            'dcmplx     elemental  double-complex  x:ircb y?irb', &
             'complex    elemental  complex         x:ir y:ir', &
             'dconjg     elemental  first           z:z', &
             'dfloat     elemental  double          a:i', &
@@ -32,6 +32,16 @@ contains
             'isnan      elemental  logical         x:r', &
             'cotan      elemental  first           x:rc', &
             'cotand     elemental  first           x:r', &
+            'dcotan     elemental  first           x:d', &
+            'dcotand    elemental  first           x:d', &
+            'dacosd     elemental  first           x:d', &
+            'dasind     elemental  first           x:d', &
+            'datand     elemental  first           x:d', &
+            'datan2d    elemental  first           y:d x:d', &
+            'dcosd      elemental  first           x:d', &
+            'dsind      elemental  first           x:d', &
+            'dtand      elemental  first           x:d', &
+            'lnblnk     elemental  integer         string:h', &
             'and        elemental  first           i:il j:t', &
             'or         elemental  first           i:il j:t', &
             'xor        elemental  first           i:il j:t', &
