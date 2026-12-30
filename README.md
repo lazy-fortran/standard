@@ -3,7 +3,7 @@
 The syntax of all Fortran from 1956 to the draft of 2028 as standard Fortran code, and the definitions of the languages of
 [Lazy Fortran](https://github.com/lazy-fortran) that build on it. The definitions are binding for the compilers
 [FortFront](https://github.com/lazy-fortran/fortfront), [ffc](https://github.com/lazy-fortran/ffc) and those of
-[FortOS](https://github.com/lazy-fortran/fortos).
+FortOS.
 
 ## Syntax rules
 
