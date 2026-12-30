@@ -41,6 +41,7 @@ contains
             'derf       elemental  first           x:d', &
             'derfc      elemental  first           x:d', &
             'dgamma     elemental  first           x:d', &
+            'lgamma     elemental  first           x:r', &
             'algama     elemental  first           x:r', &
             'dlgama     elemental  first           x:d', &
             'besj0      elemental  first           x:r', &

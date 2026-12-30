@@ -217,6 +217,11 @@ contains
             'integer-type-spec = INTEGER * int-literal-constant', &
             'intrinsic-type-spec = DOUBLE COMPLEX', &
             'connect-spec = CONVERT = scalar-default-char-expr', &
+            'connect-spec = CARRIAGECONTROL = scalar-default-char-expr', &
+            'connect-spec = SHARE = scalar-default-char-expr', &
+            'inquire-spec = CONVERT = scalar-default-char-variable', &
+            'inquire-spec = CARRIAGECONTROL = scalar-default-char-variable', &
+            'inquire-spec = SHARE = scalar-default-char-variable', &
             'write-stmt = WRITE ( io-control-spec-list ) , output-item-list', &
             'read-stmt = READ ( io-control-spec-list ) , input-item-list', &
             'action-stmt = pause-stmt', &
