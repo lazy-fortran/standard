@@ -6,7 +6,7 @@
 !> Result: first (the type of the first argument), part (real with the kind of a complex argument), integer,
 !> second (that of the second one), unsigned (an integer without sign, with the kind of `kind`), short (integer(int16)), long (integer(int64)), real, double, complex, double-complex, logical, text, none.
 !> Arguments: a name, `:` or `?` if it can be missing, then what is accepted: i integer, r real, c complex,
-!> d real(real64), z complex(real64), l logical, h character, b a pattern like z'ff', t the type of the first argument, . all types. After it `=` one
+!> d real(real64), z complex(real64), l logical, h character, b a pattern like z'ff', p procedure, t the type of the first argument, . all types. After it `=` one
 !> value, `1` an array with one dimension.
 module gnu_intrinsics
     implicit none
@@ -140,6 +140,9 @@ contains
             'hostnm     subroutine none            c:h= status?i=', &
             'kill       function   integer         pid:i= sig:i=', &
             'kill       subroutine none            pid:i= sig:i= status?i=', &
+            'signal     function   integer         number:i= handler:pi=', &
+            'signal     subroutine none            number:i= handler:pi= status?i=', &
+            'alarm      subroutine none            seconds:i= handler:pi= status?i=', &
             'sleep      subroutine none            seconds:i=', &
             'exit       subroutine none            status?i=', &
             'abort      subroutine none', &

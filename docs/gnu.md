@@ -22,6 +22,7 @@ this organisation do not use it.
 | `4habcd` | `'abcd'`. As a number it has the bytes of the text, with blanks at the end |
 | `pointer (p, a(10))` | `c_f_pointer`: `p` is an integer with the address of `a` |
 | `%val(x)`, `%ref(x)`, `%loc(x)` | a `value` argument, a normal argument, `c_loc(x)` |
+| `associate (a(0:n) => b)`, where `b` can be a dummy argument `b(..)` | `a => b` or a pointer `p(0:n) => b` |
 | arithmetic `if`, `pause`, a `do` loop that ends with any labelled statement or shares it | deleted features |
 
 The rules are in [`fortran_languages.f90`](../src/fortran_languages.f90), procedure `gnu`.
@@ -55,7 +56,7 @@ The table in [`gnu_intrinsics.f90`](../src/gnu_intrinsics.f90) has the arguments
 | `fgetc`, `fputc`, `fget`, `fput`, `fseek`, `ftell` | `access='stream'` with `pos=` |
 | `malloc`, `free` | `allocate`, `deallocate` |
 | `access`, `chdir`, `chmod`, `getcwd`, `link`, `symlnk`, `rename`, `unlink`, `umask`, `stat`, `lstat`, `fstat` | none |
-| `fnum`, `isatty`, `ttynam`, `getpid`, `getuid`, `getgid`, `getlog`, `hostnm`, `kill`, `sleep` | none |
+| `fnum`, `isatty`, `ttynam`, `getpid`, `getuid`, `getgid`, `getlog`, `hostnm`, `kill`, `sleep`, `signal`, `alarm` | none |
 | `ierrno`, `gerror`, `perror`, `backtrace` | none |
 
 ## Integers without sign
