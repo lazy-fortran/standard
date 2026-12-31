@@ -95,6 +95,7 @@ contains
             if (word(mark:mark) == '?' .and. .not. with_optional) cycle
             letter = word(mark + 1:mark + 1)
             if (letter == '.') letter = 'r'
+            if (letter == 'p') letter = 'i'          ! gfortran takes a number in place of the procedure
             if (letter == 't') letter = first
             if (first == ' ') first = letter
             if (text /= '') text = text//', '

@@ -264,7 +264,8 @@ contains
             'other-specification-stmt = cray-pointer-stmt', &
             'actual-arg = % VAL ( expr )', &
             'actual-arg = % REF ( expr )', &
-            'actual-arg = % LOC ( expr )'])
+            'actual-arg = % LOC ( expr )', &
+            'association = associate-name ( bounds-remapping-list ) => selector'])
     end function gnu
 
     !> Fortran 2028 as LFortran has it (docs/lfortran-standard.md): templates with braces everywhere, inline
