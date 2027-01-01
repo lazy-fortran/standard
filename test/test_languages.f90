@@ -1,12 +1,12 @@
 !> The rules of the editions against what the introductions of the standards say about deleted and new features.
 program test_languages
-    use fortgram, only: grammar, check
+    use fortgram, only: grammar, check, operator(-), operator(.only.)
     use fortran_languages, only: fortran, gnu, lfortran_infer, GIVEN
     implicit none
     character(len=1), parameter :: NL = new_line('a')
     integer, parameter :: YEARS(11) = [1956, 1958, 1966, 1977, 1990, 1995, 2003, 2008, 2018, 2023, 2028]
     logical :: is_passed = .true.
-    type(grammar) :: editions(size(YEARS))
+    type(grammar) :: editions(size(YEARS)), core
     integer :: edition
 
     do edition = 1, size(YEARS)
@@ -63,6 +63,14 @@ program test_languages
     call expect_check('2028', check(fortran(2028), GIVEN), unused('numeric-expr dtv-type-spec hex-digit-string'))
     call expect_check('gnu', check(gnu(), GIVEN), unused('dtv-type-spec hex-digit-string'))
     call expect_check('lfortran', check(lfortran_infer(), GIVEN), unused('numeric-expr dtv-type-spec hex-digit-string'))
+
+    ! the example of docs/embedded-languages.md
+    core = fortran(2018) - 'POINTER image-selector' .only. ['loop-control = WHILE ( scalar-logical-expr )']
+    if (core%has('POINTER') .or. core%has('image-selector') .or. core%has('CONCURRENT') .or. .not. core%has('WHILE')) then
+        is_passed = .false.
+        print '(a)', 'FAILED: the example of a smaller language'
+    end if
+    call expect_check('the smaller language', check(core, GIVEN), unused('dimension-spec numeric-expr dtv-type-spec hex-digit-string'))
 
     if (.not. is_passed) error stop 1
     print '(a)', 'languages: all editions as expected'

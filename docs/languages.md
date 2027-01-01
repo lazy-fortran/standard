@@ -38,6 +38,11 @@ C1, G1 and the first compilers of other languages follow the same rule in their 
 
 **[Safe Fortran](safe-fortran.md)** is no further language but a property of a program: every memory error and data race is excluded. `fo lint --strict` checks it, not yet completely.
 
+## Embedded languages
+
+Some libraries give ordinary Fortran a meaning of its own through types, operators and calls, for example grammars, formulas and circuits. They are no languages of the table,
+because their programs are standard Fortran. [embedded-languages.md](embedded-languages.md) defines them.
+
 ## Extensions
 
 An extension adds to one language of the table and is not a language of its own.
